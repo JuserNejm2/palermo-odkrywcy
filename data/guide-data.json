@@ -10,7 +10,7 @@
    "lat": 38.1165,
    "lon": 13.3703
   },
-  "generated": "2026-12-04",
+  "generated": "2026-12-05",
   "sunset": "16:46",
   "sunrise": "07:07",
   "weather_note": "Prognoza z 3 grudnia 2026 (wieczór), trzy źródła. Sobota, niedziela i wtorek: bez deszczu, w dzień 15–17°C, nocą 8–13°C, słaby wiatr. Poniedziałek: źródła się różnią — jedno z trzech (3B Meteo) zapowiada deszcz od popołudnia i przelotne opady wieczorem (ok. 12 mm, 50%), dwa pozostałe dają dzień suchy, do 15°C. Słońce wschodzi ok. 7:07 i zachodzi o 16:46, zmierzch kończy się o 17:15. Sprawdźcie prognozę jeszcze raz w niedzielę wieczorem.",
@@ -10593,6 +10593,96 @@
    ]
   },
   {
+   "id": "l07",
+   "type": "logistics",
+   "title": "Niedziela: odbiór walizki z punktu paczkowego",
+   "kicker": "SS Express przy Via Oreto 65A, tuż za dworcem — w niedzielę od 10:00.",
+   "description": "Walizka wysłana paczką czeka w punkcie SS Express przy Via Oreto 65A (sieć Fermopoint), tuż za Stazione Centrale. W sobotę punkt zamyka się o 20:30, a lądujecie o 20:35, więc odbiór wypada w niedzielę: według jednego katalogu godzin 10:00–13:00 i 16:00–19:30, bez potwierdzenia u źródła. Z Via Alloro to ok. 20 minut pieszo w jedną stronę.",
+   "tags": [],
+   "ring": "20",
+   "area": "Oreto, za dworcem",
+   "address": "SS Express, Via Oreto 65A, 90127 Palermo",
+   "lat": 38.1076,
+   "lon": 13.3667,
+   "map_url": "https://www.google.com/maps/search/?api=1&query=Via+Oreto+65A%2C+90127+Palermo",
+   "walk_min": 20,
+   "duration_min": 60,
+   "hours": {
+    "2026-12-05": {
+     "status": "open",
+     "open": "15:00",
+     "close": "20:30",
+     "last_entry": "",
+     "note": "Rano 9:00–13:00. Lądujecie o 20:35, więc w sobotę punkt jest już zamknięty."
+    },
+    "2026-12-06": {
+     "status": "open",
+     "open": "10:00",
+     "close": "13:00",
+     "last_entry": "",
+     "note": "Druga tura 16:00–19:30. Godziny z jednego katalogu, niepotwierdzone u źródła."
+    },
+    "2026-12-07": {
+     "status": "open",
+     "open": "09:00",
+     "close": "20:30",
+     "last_entry": "",
+     "note": "Przerwa 13:00–15:00. Godziny z jednego katalogu, niepotwierdzone u źródła."
+    },
+    "2026-12-08": {
+     "status": "unknown",
+     "open": "",
+     "close": "",
+     "last_entry": "",
+     "note": "Święto: godzin na 8 grudnia nie znaleźliśmy."
+    }
+   },
+   "confidence": "pattern",
+   "phone": "",
+   "price": {
+    "adult": 0,
+    "age14": 0,
+    "age11": 0,
+    "currency": "EUR",
+    "family_total": 0,
+    "note": "Odbiór nic nie kosztuje: przesyłka jest opłacona przy nadaniu."
+   },
+   "booking": {
+    "needed": false,
+    "url": "",
+    "note": ""
+   },
+   "story": null,
+   "riddle": null,
+   "image": null,
+   "sources": [
+    {
+     "url": "https://www.oraridiapertura24.it/filiale/Palermo-SS%2520Express-2354949Y.html",
+     "fetched": "2026-12-05",
+     "what": "hours"
+    }
+   ],
+   "missions": [],
+   "tips": [
+    "Weźcie kod odbioru z wiadomości od przewoźnika i, na wszelki wypadek, dokument osoby, na którą nadano paczkę.",
+    "Zamknięte rano? Druga tura w niedzielę to 16:00–19:30, a w poniedziałek 9:00–13:00 i 15:00–20:30 (wg tego samego katalogu).",
+    "Wystarczy jedna dorosła osoba: reszta może w tym czasie zacząć spacer do Quattro Canti. Z walizką droga powrotna trwa trochę dłużej.",
+    "Punkt w plikach GPX jest przybliżony: na miejscu szukajcie numeru 65A."
+   ],
+   "keywords": [
+    "walizka",
+    "walizki",
+    "bagaż",
+    "paczka",
+    "paczkomat",
+    "punkt paczkowy",
+    "odbiór",
+    "Fermopoint",
+    "dworzec",
+    "praktyczne"
+   ]
+  },
+  {
    "id": "l02",
    "type": "logistics",
    "title": "Wtorek: przechowalnia bagażu",
@@ -10694,6 +10784,109 @@
     "przechowalnia",
     "plecaki",
     "dojazd",
+    "praktyczne"
+   ]
+  },
+  {
+   "id": "l08",
+   "type": "logistics",
+   "title": "Wtorek: nadanie walizki paczką",
+   "kicker": "Po wymeldowaniu — miejsce jeszcze do wybrania, a to dzień świąteczny.",
+   "description": "We wtorek, po wymeldowaniu o 10:00, walizka wraca do Polski paczką. Miejsca nadania jeszcze nie wybraliście. 8 grudnia to we Włoszech święto: godzin punktów w sklepach na ten dzień nie znaleźliśmy, więc mogą być zamknięte. Automaty InPost działają całą dobę, ale skrytka mieści najwyżej 41 × 38 × 64 cm i 25 kg, a w Kalsie nie ma żadnego.",
+   "tags": [
+    "paid"
+   ],
+   "ring": "0",
+   "area": "",
+   "address": "",
+   "lat": null,
+   "lon": null,
+   "map_url": null,
+   "walk_min": null,
+   "duration_min": 45,
+   "hours": {
+    "2026-12-05": {
+     "status": "always",
+     "open": "",
+     "close": "",
+     "last_entry": "",
+     "note": ""
+    },
+    "2026-12-06": {
+     "status": "always",
+     "open": "",
+     "close": "",
+     "last_entry": "",
+     "note": ""
+    },
+    "2026-12-07": {
+     "status": "always",
+     "open": "",
+     "close": "",
+     "last_entry": "",
+     "note": "Dzień roboczy: pewniejszy termin nadania niż wtorek."
+    },
+    "2026-12-08": {
+     "status": "unknown",
+     "open": "",
+     "close": "",
+     "last_entry": "",
+     "note": "Święto: nie wiemy, które punkty przyjmują dziś paczki. Automaty InPost działają całą dobę."
+    }
+   },
+   "confidence": "call_first",
+   "phone": "",
+   "price": {
+    "adult": 0,
+    "age14": 0,
+    "age11": 0,
+    "currency": "EUR",
+    "family_total": 0,
+    "note": "Cena zależy od przewoźnika i rozmiaru paczki; nie sprawdzaliśmy jej."
+   },
+   "booking": {
+    "needed": false,
+    "url": "",
+    "note": ""
+   },
+   "story": null,
+   "riddle": null,
+   "image": null,
+   "sources": [
+    {
+     "url": "https://inpost.pl/en/parcel-lockers-palermo",
+     "fetched": "2026-12-05",
+     "what": "hours"
+    },
+    {
+     "url": "https://inpost.it/en/find-location",
+     "fetched": "2026-12-05",
+     "what": "price"
+    },
+    {
+     "url": "https://www.oraridiapertura24.it/filiale/Palermo-SS%2520Express-2354949Y.html",
+     "fetched": "2026-12-05",
+     "what": "hours"
+    }
+   ],
+   "missions": [],
+   "tips": [
+    "Wybierzcie miejsce przed wtorkiem i sprawdźcie u przewoźnika, czy przyjmuje paczki 8 grudnia.",
+    "Pewniejszy termin to poniedziałek: SS Express przy Via Oreto 65A jest wtedy czynny 9:00–13:00 i 15:00–20:30 (wg katalogu godzin).",
+    "Zmierzcie walizkę: do skrytki automatu InPost wejdzie najwyżej 41 × 38 × 64 cm i 25 kg.",
+    "Nie potwierdziliśmy, czy z automatu InPost da się nadać paczkę do Polski: sprawdźcie to w aplikacji przewoźnika.",
+    "Etykietę przygotujcie wcześniej, a potwierdzenie nadania zachowajcie do odbioru w Polsce."
+   ],
+   "keywords": [
+    "walizka",
+    "walizki",
+    "bagaż",
+    "paczka",
+    "paczkomat",
+    "nadanie",
+    "wysyłka",
+    "InPost",
+    "wymeldowanie",
     "praktyczne"
    ]
   },
@@ -11900,6 +12093,34 @@
       "note": "Mikołajkowa wyprawa po Kalsie: ok. 25 minut i sześć tropów, czwarty dla chętnych. Tropy są w Zabawach; rodzice niosą prezenty i znają odpowiedzi. Nie wychodźcie wcześniej: taras Mura delle Cattive, na którym wszystko się kończy, otwiera się o 10:00 (według jednego źródła)."
      },
      {
+      "id": "sun-suitcase",
+      "slot": "luggage",
+      "start": "10:15",
+      "end": "11:15",
+      "pinned": true,
+      "ride": false,
+      "default": [
+       "l07"
+      ],
+      "alternatives": [
+       {
+        "cards": [
+         "l07"
+        ],
+        "reason": "closed",
+        "note": "Zamknięte rano: druga tura w niedzielę to 16:00–19:30, potem poniedziałek 9:00–13:00 i 15:00–20:30 (wg katalogu godzin)."
+       },
+       {
+        "cards": [
+         "l07"
+        ],
+        "reason": "more",
+        "note": "Idziecie całą czwórką: przedpołudnie zaczyna się wtedy ok. 11:15 i na dachy katedry (wejście do 12:30) może zabraknąć czasu."
+       }
+      ],
+      "note": "Odbiór walizki z punktu SS Express przy Via Oreto 65A, czynnego w niedzielę od 10:00 (wg katalogu godzin). Idzie jedna dorosła osoba, ok. 20 minut w jedną stronę; reszta zaczyna w tym czasie przedpołudnie. Spotkanie przy katedrze ok. 11:30."
+     },
+     {
       "id": "sun-morning",
       "slot": "morning",
       "start": "10:15",
@@ -12569,9 +12790,37 @@
       "note": "Bagaże do punktu przy Via Alloro 64: tylko z rezerwacją online. Jeśli aplikacja przyjęła rezerwację na 8 grudnia, to jest wasze potwierdzenie."
      },
      {
+      "id": "tue-parcel",
+      "slot": "luggage",
+      "start": "10:15",
+      "end": "11:00",
+      "pinned": true,
+      "ride": false,
+      "default": [
+       "l08"
+      ],
+      "alternatives": [
+       {
+        "cards": [
+         "l08"
+        ],
+        "reason": "closed",
+        "note": "Punkt zamknięty w święto: zostaje automat InPost (całą dobę), jeśli walizka mieści się w 41 × 38 × 64 cm. Najbliższy znajdziecie w aplikacji InPost; w Kalsie nie ma żadnego."
+       },
+       {
+        "cards": [
+         "l08"
+        ],
+        "reason": "tired",
+        "note": "Nadajcie walizkę już w poniedziałek po powrocie z Monreale: SS Express przy Via Oreto 65A jest czynny do 20:30 (wg katalogu godzin). Wtorkowy poranek zostaje wtedy wolny."
+       }
+      ],
+      "note": "Nadanie walizki paczką, zaraz po oddaniu reszty bagaży do przechowalni. Miejsca jeszcze nie wybraliście, a dziś jest święto: sprawdźcie zawczasu, czy punkt przyjmuje paczki."
+     },
+     {
       "id": "tue-morning",
       "slot": "morning",
-      "start": "10:30",
+      "start": "11:00",
       "end": "13:00",
       "pinned": false,
       "ride": false,
@@ -12803,15 +13052,15 @@
    },
    {
     "title": "Przed wylotem",
-    "text": "1. Napiszcie do gospodarza, że przyjedziecie po 21:00.\n2. Weźcie drobne banknoty euro i monety: część budek z jedzeniem przyjmuje tylko gotówkę.\n3. Zarezerwujcie w aplikacji przechowalnię bagażu na wtorek — przy okazji zobaczycie, czy działa w święto.\n4. Muzeum Salinas na niedzielę rezerwujcie tylko wtedy, gdy chcecie tam iść.\n5. Bilety do Palazzo dei Normanni na poniedziałek kupcie tylko wtedy, gdy chcecie tam iść (niedziela była w internecie wyprzedana).\n6. Zapiszcie w telefonach PDF przewodnika i pliki GPX.\n7. Zadzwońcie zawczasu do każdego miejsca z dopiskiem „zadzwoń wcześniej”, które macie w planie."
+    "text": "1. Napiszcie do gospodarza, że przyjedziecie po 21:00.\n2. Weźcie drobne banknoty euro i monety: część budek z jedzeniem przyjmuje tylko gotówkę.\n3. Zarezerwujcie w aplikacji przechowalnię bagażu na wtorek — przy okazji zobaczycie, czy działa w święto.\n4. Muzeum Salinas na niedzielę rezerwujcie tylko wtedy, gdy chcecie tam iść.\n5. Bilety do Palazzo dei Normanni na poniedziałek kupcie tylko wtedy, gdy chcecie tam iść (niedziela była w internecie wyprzedana).\n6. Zapiszcie w telefonach PDF przewodnika i pliki GPX.\n7. Zadzwońcie zawczasu do każdego miejsca z dopiskiem „zadzwoń wcześniej”, które macie w planie.\n8. Zapiszcie w telefonie kod odbioru walizki i wybierzcie miejsce jej nadania na wtorek: 8 grudnia to święto."
    },
    {
     "title": "Sobota — przylot",
-    "text": "1. Lądowanie 20:35. Z postoju przed terminalem taksówka za stałą cenę 44 albo 50 € za auto — potwierdźcie kwotę, zanim wsiądziecie.\n2. Plan B: autobus Prestia e Comandè o 21:05 albo 21:35 (dorosły 6 €, dziecko do 12 lat 4 €), wysiadka przy Via Roma 265, potem 10 minut pieszo.\n3. Ok. 21:30 pod drzwiami; kolacja w Antica Focacceria San Francesco (otwarta do 23:00)."
+    "text": "1. Lądowanie 20:35. Z postoju przed terminalem taksówka za stałą cenę 44 albo 50 € za auto — potwierdźcie kwotę, zanim wsiądziecie.\n2. Plan B: autobus Prestia e Comandè o 21:05 albo 21:35 (dorosły 6 €, dziecko do 12 lat 4 €), wysiadka przy Via Roma 265, potem 10 minut pieszo.\n3. Ok. 21:30 pod drzwiami; kolacja w Antica Focacceria San Francesco (otwarta do 23:00).\n4. Walizka wysłana paczką czeka do niedzieli: punkt SS Express przy Via Oreto 65A zamyka się w sobotę o 20:30. Odbiór w niedzielę od 10:00."
    },
    {
     "title": "Wtorek — wyjazd",
-    "text": "1. Do 10:00 wymeldowanie; walizki do przechowalni przy Via Alloro 64 (zapas: Via Lungarini 48 albo KiPoint na dworcu).\n2. 16:00 procesja, 16:45 odbiór walizek, 17:00 wyjście pieszo na Stazione Centrale (16 minut z walizkami).\n3. 17:30 autobus z Via Fazello, na lotnisku 18:20; zapas: kurs o 18:00 albo taksówka (44–50 €, najpóźniej 18:15). Lot 21:10."
+    "text": "1. Do 10:00 wymeldowanie; walizki do przechowalni przy Via Alloro 64 (zapas: Via Lungarini 48 albo KiPoint na dworcu).\n2. 10:15 nadanie walizki paczką: miejsce do wybrania, a w święto punkty mogą być zamknięte.\n3. 16:00 procesja, 16:45 odbiór bagaży z przechowalni, 17:00 wyjście pieszo na Stazione Centrale (16 minut z bagażami).\n4. 17:30 autobus z Via Fazello, na lotnisku 18:20; zapas: kurs o 18:00 albo taksówka (44–50 €, najpóźniej 18:15). Lot 21:10."
    },
    {
     "title": "Pieniądze",
