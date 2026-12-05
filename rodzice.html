@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palermo po naszemu: dla rodziców</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{
+  /* Layout: one phone-width column in an app shell. The main area scrolls above a five-tab bar; every detail and dialog is a bottom sheet. */
+  --bg:#F3F2EE; --surface:#FFFFFF; --surface-2:#EBE9E2; --ink:#22211D; --muted:#676258; --line:#DCD8CE;
+  --accent:#DFA126; --accent-ink:#845200; --on-accent:#231800;
+  --sea:#1C6470;
+  --ok:#236B43; --warn:#825900; --alert:#A8321A; --rain:#255E9E;
+  --ph-place:#2B6C78; --ph-outing:#47763B; --ph-event:#94487A; --ph-food:#A95E17;
+  --ph-run:#3B60A6; --ph-shopping:#75559F; --ph-evening:#3A3E74; --ph-logistics:#596168;
+  --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-display:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --r:14px; --tap:44px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#151719; --surface:#1E2123; --surface-2:#282C2F; --ink:#ECE9E1; --muted:#A6A195; --line:#363B3E;
+    --accent:#E2A630; --accent-ink:#EFBE5C; --on-accent:#231800;
+    --sea:#74C4CF;
+    --ok:#6FC793; --warn:#E3B55A; --alert:#F29078; --rain:#86B7EC;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#151719; --surface:#1E2123; --surface-2:#282C2F; --ink:#ECE9E1; --muted:#A6A195; --line:#363B3E;
+  --accent:#E2A630; --accent-ink:#EFBE5C; --on-accent:#231800;
+  --sea:#74C4CF;
+  --ok:#6FC793; --warn:#E3B55A; --alert:#F29078; --rain:#86B7EC;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%;overflow:hidden}
+[hidden]{display:none !important}
+h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;line-height:1.2}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit;-webkit-tap-highlight-color:transparent}
+a{color:var(--sea)}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+.app{height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;background:var(--bg)}
+#main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;outline:none}
+.tab{display:flex;flex-direction:column;gap:16px;padding:16px 16px 28px}
+.boot{padding:48px 16px;color:var(--muted);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+
+.tabbar{flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--surface);border-top:1px solid var(--line)}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:6px 2px;color:var(--muted);text-decoration:none;font-size:11px;font-weight:600;border-top:3px solid transparent;margin-top:-1px}
+.tabbar a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar a[aria-current="page"]{color:var(--accent-ink);border-top-color:var(--accent)}
+
+.head{display:flex;flex-direction:column;gap:2px}
+.head h1{font-size:24px;font-weight:750;letter-spacing:-0.01em}
+.head p{color:var(--muted);font-size:14px}
+.h-sec{font-size:17px;font-weight:700}
+.h-sub{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.fine{font-size:13px;color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:10px}
+.stack-lg{display:flex;flex-direction:column;gap:16px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.spread{display:flex;gap:8px;align-items:center;justify-content:space-between}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:var(--tap);padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:15px;text-align:center;text-decoration:none;color:var(--ink)}
+.btn:active{background:var(--surface-2)}
+.btn[disabled]{opacity:.5;cursor:default}
+.btn-accent{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn-accent:active{background:var(--accent);filter:brightness(.94)}
+.btn-big{width:100%;min-height:52px;font-size:18px;font-weight:750}
+.btn-quiet{border-color:transparent;background:transparent;color:var(--muted);font-weight:600;font-size:14px}
+.btn-block{width:100%}
+.btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+
+.scroll-x{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+.scroll-x::-webkit-scrollbar{display:none}
+.chips{display:flex;gap:8px}
+.chips.wrap{flex-wrap:wrap}
+.chip{flex:none;display:inline-flex;align-items:center;min-height:var(--tap);padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:14px;font-weight:600;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.field{width:100%;min-height:var(--tap);padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:16px;min-width:0}
+textarea.field{min-height:88px;resize:vertical}
+input[type="search"].field{-webkit-appearance:none;appearance:none}
+
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.5;white-space:nowrap;border:1px solid transparent;background:var(--surface-2);color:var(--muted)}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.badge.plain::before{display:none}
+.b-ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,var(--surface))}
+.b-warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,var(--surface))}
+.b-alert{color:var(--alert);background:color-mix(in srgb,var(--alert) 13%,var(--surface));border-color:color-mix(in srgb,var(--alert) 45%,var(--surface))}
+.b-free{color:var(--sea);background:color-mix(in srgb,var(--sea) 13%,var(--surface))}
+.b-rain{color:var(--rain);background:color-mix(in srgb,var(--rain) 13%,var(--surface))}
+.b-free::before{border-radius:2px;transform:rotate(45deg)}
+.b-rain::before{border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+
+.callout{border-radius:12px;padding:10px 12px;font-size:14px;border:1px solid color-mix(in srgb,var(--alert) 45%,var(--surface));background:color-mix(in srgb,var(--alert) 9%,var(--surface));color:var(--ink)}
+.callout strong{color:var(--alert)}
+.callout a{color:var(--alert);font-weight:700}
+.note-line{font-size:14px;color:var(--muted);border-left:3px solid var(--line);padding-left:10px}
+.sync{font-size:13px;color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,var(--surface));border-radius:10px;padding:8px 12px}
+
+/* card tiles */
+.tiles{display:flex;flex-direction:column;gap:10px}
+.tile{display:flex;gap:12px;align-items:stretch;width:100%;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);min-height:var(--tap)}
+.tile:active{background:var(--surface-2)}
+.tile-body{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.tile-title{font-weight:700;font-size:16px;line-height:1.25}
+.tile-kicker{font-size:14px;color:var(--muted);line-height:1.3}
+.tile-meta{font-size:13px;color:var(--muted)}
+.tile-state{font-size:13px;font-weight:700}
+.st-open{color:var(--ok)} .st-later{color:var(--warn)} .st-closed{color:var(--alert)} .st-unknown,.st-unsure{color:var(--warn)}
+.muted-t{color:var(--muted);font-weight:400}
+.tile-dist{font-size:13px;color:var(--muted)}
+.thumb{flex:none;width:76px;height:76px;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;color:#fff;font-size:11px;font-weight:700;line-height:1.2;overflow-wrap:anywhere;padding:6px;background:var(--ph-place)}
+.thumb.has-img{padding:0;background:var(--surface-2)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb small,.media .panel small{font-size:10px;font-weight:500;letter-spacing:0;text-transform:none;opacity:.9}
+.ph-place{background:var(--ph-place)} .ph-outing{background:var(--ph-outing)} .ph-event{background:var(--ph-event)} .ph-food{background:var(--ph-food)}
+.ph-run{background:var(--ph-run)} .ph-shopping{background:var(--ph-shopping)} .ph-evening{background:var(--ph-evening)} .ph-logistics{background:var(--ph-logistics)}
+
+/* plan */
+.nowbar{display:flex;flex-direction:column;gap:10px}
+.day{display:flex;flex-direction:column;gap:10px}
+.day-head{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:52px;padding:8px 14px;border-radius:var(--r);background:var(--surface-2)}
+.day-head h2{font-size:17px;font-weight:750}
+.day-head .fine{white-space:nowrap}
+.day-head .chev{flex:none;width:10px;height:10px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 4px 4px 0}
+.day-head[aria-expanded="true"] .chev{transform:rotate(225deg);margin:4px 4px 0 0}
+.day.is-today .day-head{background:color-mix(in srgb,var(--accent) 22%,var(--surface))}
+.block{display:flex;flex-direction:column;gap:10px;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);border-left:4px solid var(--line)}
+.block.is-now{border-left-color:var(--accent)}
+.block.is-done{border-left-color:var(--ok)}
+.block.is-skipped{border-left-color:var(--muted)}
+.block.is-done .block-cards,.block.is-skipped .block-cards{opacity:.6}
+.block.is-skipped .cardlink-title{text-decoration:line-through}
+.block-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.block-time{font-weight:750;font-size:16px;font-variant-numeric:tabular-nums}
+.block-slot{font-size:14px;color:var(--muted);font-weight:600}
+.pill{font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted);white-space:nowrap}
+.pill.now{background:var(--accent);color:var(--on-accent)}
+.pill.done{background:color-mix(in srgb,var(--ok) 15%,var(--surface));color:var(--ok)}
+.block-cards{display:flex;flex-direction:column;gap:2px}
+.cardlink{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:var(--tap);padding:4px 0;border-bottom:1px solid var(--line)}
+.cardlink:last-child{border-bottom:0}
+.cardlink-title{font-weight:650;font-size:16px;line-height:1.25}
+.cardlink-side{font-size:12px;font-weight:700}
+.cardlink::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--muted);border-top:2px solid var(--muted);transform:rotate(45deg);margin-right:3px}
+.cardlink-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.block-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.block-actions.two{grid-template-columns:repeat(3,minmax(0,1fr))}
+.block-actions .btn{padding:6px 4px;font-size:14px;min-width:0}
+.planb{font-size:14px;color:var(--muted)}
+.planb summary{padding:11px 0;font-weight:600;cursor:pointer}
+.planb li{padding:3px 0}
+
+/* sheets */
+.overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,10,8,.5)}
+.sheet{width:100%;max-width:560px;max-height:94%;display:flex;flex-direction:column;background:var(--bg);border-radius:18px 18px 0 0;overflow:hidden;animation:rise .18s ease-out}
+.sheet.full{height:94%}
+@keyframes rise{from{transform:translateY(28px)}to{transform:none}}
+.sheet-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 6px 6px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+.sheet-head h2{font-size:17px;font-weight:750;min-width:0}
+.sheet-close{flex:none;width:var(--tap);height:var(--tap);display:flex;align-items:center;justify-content:center;font-size:26px;line-height:1;border-radius:50%;color:var(--muted)}
+.sheet-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:16px;display:flex;flex-direction:column;gap:16px}
+.sheet-body>*,.tab>*{flex-shrink:0}
+.opt{display:flex;flex-direction:column;gap:2px;width:100%;min-height:var(--tap);padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.opt:active{background:var(--surface-2)}
+.opt[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.opt-title{font-weight:650}
+.opt-note{font-size:13px;color:var(--muted)}
+.opt-flag{font-size:13px;font-weight:700;color:var(--alert)}
+
+/* full card */
+.media{margin:-16px -16px 0;background:var(--surface-2)}
+.media img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.media .panel{aspect-ratio:16/7;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:2px;padding:14px 16px;color:#fff;font-size:15px;font-weight:750;letter-spacing:.06em;text-transform:uppercase}
+.media figcaption{padding:5px 16px;font-size:12px;color:var(--muted);background:var(--bg)}
+.card-title{font-size:22px;font-weight:750;letter-spacing:-0.01em}
+.card-kicker{font-size:16px;color:var(--muted)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:8px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px;font-variant-numeric:tabular-nums}
+.kv dt{color:var(--muted);white-space:nowrap}
+.kv .today{font-weight:750}
+.kv .today dt,.kv dt.today{color:var(--accent-ink)}
+.kv dd .fine,.price-big .fine{font-weight:400}
+.price-big{font-size:20px;font-weight:750}
+.story{border-left:4px solid var(--accent);padding-left:12px}
+.riddle-a{font-weight:700;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--accent) 20%,var(--surface))}
+.tips li{position:relative;padding-left:16px;font-size:15px}
+.tips li::before{content:"";position:absolute;left:2px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.sources{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.sources a{overflow-wrap:anywhere}
+.actions-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.actions-2>:only-child{grid-column:1/-1}
+
+/* games */
+.pool{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);background:color-mix(in srgb,var(--accent) 16%,var(--surface))}
+.pool-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pool-top span{font-weight:700}
+.pool-top b{font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
+.bar{height:14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.bar span{display:block;height:100%;background:var(--accent);border-radius:999px}
+.counts{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.rules summary{min-height:var(--tap);display:flex;align-items:center;justify-content:space-between;font-weight:700;cursor:pointer;list-style:none}
+.rules summary::-webkit-details-marker{display:none}
+.rules summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 6px 4px 0}
+.rules[open] summary::after{transform:rotate(225deg);margin:4px 6px 0 0}
+.rules li,.rules p{font-size:15px}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.mission.done{border-color:color-mix(in srgb,var(--ok) 45%,var(--surface))}
+.mission.locked{opacity:.6;border-style:dashed}
+.tick{flex:none;width:var(--tap);height:var(--tap);border-radius:12px;border:2px solid var(--line);background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:transparent}
+.tick[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.mission-body{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.mission-body .row{gap:0 16px}
+.mission-title{font-weight:700}
+.mission-task{font-size:15px}
+.mission-meta{font-size:13px;color:var(--muted)}
+.linklike{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--sea);font-weight:600;text-decoration:underline;font-size:14px}
+
+/* emergency */
+.sos{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:var(--r);background:var(--alert);color:#fff;text-decoration:none}
+.sos b{font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
+.sos span{font-size:14px;font-weight:600;text-align:right}
+.phrase{padding:10px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:1px}
+.phrase:last-child{border-bottom:0}
+.phrase .it{font-weight:750;font-size:17px}
+.phrase .say{font-size:13px;color:var(--muted);font-style:italic}
+
+/* ask */
+.ask{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.ask-form{display:flex;gap:8px}
+.ask-form .field{flex:1}
+.ask-out{display:flex;flex-direction:column;gap:10px}
+.ask-out:empty{display:none}
+.ask-text{white-space:pre-wrap;font-size:15px}
+.ask-text{line-height:1.7}
+.cardref{display:inline;color:var(--sea);font-weight:700;text-decoration:underline}
+.proposal{border:1px solid var(--accent);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+.proposal li{font-size:14px;padding:2px 0}
+
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:68px;z-index:40;width:calc(100% - 32px);max-width:528px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 14px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.toast button{flex:none;min-height:var(--tap);padding:6px 12px;border-radius:10px;color:var(--accent);font-weight:750}
+.empty{padding:18px 12px;text-align:left;color:var(--muted);font-size:15px;border:1px dashed var(--line);border-radius:var(--r)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.seg button{min-height:var(--tap);font-weight:650;font-size:15px;text-align:center}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.timepick{display:flex;gap:8px;align-items:center}
+.timepick .field{width:auto;flex:none}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <main id="main" tabindex="-1">
+    <div class="boot" id="boot"><p>Wczytuję przewodnik…</p></div>
+  </main>
+  <nav class="tabbar" id="tabbar" aria-label="Zakładki">
+    <a href="#plan" data-tab="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M8 3v4M16 3v4M4 10h16"></path></svg><span>Plan</span></a>
+    <a href="#przewodnik" data-tab="przewodnik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg><span>Przewodnik</span></a>
+    <a href="#jedzenie" data-tab="jedzenie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 1.5-3 4-3 7h3zM17 10v11"></path></svg><span>Jedzenie</span></a>
+    <a href="#zabawy" data-tab="zabawy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.300 1.1 6.1L12 16.9 6.600 19.8l1.1-6.1L3.200 9.400l6.1-.8z"></path></svg><span>Zabawy</span></a>
+    <a href="#awaryjne" data-tab="awaryjne"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z"></path><path d="M12 10v4M12 17.2v.1"></path></svg><span>Awaryjne</span></a>
+  </nav>
+</div>
+<div id="sheets"></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(() => {
+"use strict";
+
+/* ---------- small helpers ---------- */
+const $ = (s, r) => (r || document).querySelector(s);
+const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+const clone = (v) => (v === undefined ? undefined : JSON.parse(JSON.stringify(v)));
+const sameArr = (a, b) => Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((x, i) => x === b[i]);
+
+/* h(): the only way nodes are built. Every child string becomes a text node, never markup. */
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  if (attrs) for (const k of Object.keys(attrs)) {
+    const v = attrs[k];
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k.slice(0, 2) === "on" && typeof v === "function") el.addEventListener(k.slice(2), v);
+    else if (v === true) el.setAttribute(k, "");
+    else el.setAttribute(k, String(v));
+  }
+  const add = (c) => {
+    if (c === null || c === undefined || c === false || c === "") return;
+    if (Array.isArray(c)) c.forEach(add);
+    else el.append(c.nodeType ? c : document.createTextNode(String(c)));
+  };
+  kids.forEach(add);
+  return el;
+}
+/* put()/fill(): like append()/replaceChildren(), but skip empty values instead of printing "null". */
+const kidsOf = (kids) => kids.flat(Infinity).filter((c) => c !== null && c !== undefined && c !== false && c !== "");
+const put = (el, ...kids) => { el.append(...kidsOf(kids)); return el; };
+const fill = (el, ...kids) => { el.replaceChildren(...kidsOf(kids)); return el; };
+const httpsUrl = (u) => (typeof u === "string" && /^https:\/\//i.test(u) ? u : null);
+const extLink = (url, text, cls) => {
+  const u = httpsUrl(url);
+  return u ? h("a", {href: u, target: "_blank", rel: "noopener noreferrer", class: cls || null}, text) : null;
+};
+const telLink = (phone) => {
+  const p = String(phone || "").trim();
+  if (!/^\+?[0-9 ()\-]{3,22}$/.test(p)) return p ? h("span", null, p) : null;
+  return h("a", {href: "tel:" + p.replace(/[^+0-9]/g, "")}, p);
+};
+const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l");
+/* Search reads the whole card and its Polish keywords, and compares word stems, so that
+   "Franciszek" finds "San Francesco" and "katedry" finds "katedra". */
+const stemOf = (w) => (w.length >= 7 ? w.slice(0, -2) : w.length >= 5 ? w.slice(0, -1) : w);
+const wordsOf = (s) => norm(s).split(/[^a-z0-9]+/).filter(Boolean);
+const SEARCH_IX = new Map();
+function searchIndex(c) {
+  let ix = SEARCH_IX.get(c.id);
+  if (!ix) {
+    const st = c.story || {}, rd = c.riddle || {};
+    ix = {
+      title: norm(c.title),
+      head: wordsOf([c.title, c.kicker, [].concat(c.keywords || []).join(" ")].join(" ")),
+      body: wordsOf([c.description, c.area, c.address, st.text, rd.q, [].concat(c.tips || []).join(" "), TYPE_LABEL[c.type], [].concat(c.tags || []).map((t) => TAG_LABEL[t] || "").join(" ")].join(" "))
+    };
+    SEARCH_IX.set(c.id, ix);
+  }
+  return ix;
+}
+/* 0 = no match; every word of the query must be found; a hit in the title or keywords weighs more. */
+function searchScore(c, q) {
+  const all = wordsOf(q), toks = all.filter((t) => t.length >= 3 || all.length === 1);
+  if (!toks.length) return 1;
+  const ix = searchIndex(c);
+  let score = ix.title.includes(norm(q).trim()) ? 4 : 0;
+  for (const t of toks) {
+    const s = stemOf(t);
+    if (ix.head.some((w) => w.startsWith(s))) score += 3;
+    else if (ix.body.some((w) => w.startsWith(s))) score += 1;
+    else return 0;
+  }
+  return score;
+}
+function searchCards(list, q) {
+  const sc = new Map();
+  return list.filter((c) => { const v = searchScore(c, q); sc.set(c.id, v); return v > 0; })
+    .sort((a, b) => sc.get(b.id) - sc.get(a.id) || ringRank(a) - ringRank(b) || String(a.title).localeCompare(String(b.title), "pl"));
+}
+const euro = (n) => {
+  const x = Number(n);
+  if (!isFinite(x)) return "";
+  return x.toLocaleString("pl-PL", {maximumFractionDigits: 2}) + " €";
+};
+const toMin = (t) => {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(String(t || ""));
+  return m ? Number(m[1]) * 60 + Number(m[2]) : null;
+};
+
+/* ---------- Polish labels ---------- */
+const PL_DAYS = ["niedziela", "poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota"];
+const PL_DAYS_ACC = ["niedzielę", "poniedziałek", "wtorek", "środę", "czwartek", "piątek", "sobotę"];
+const PL_DAYS_IN = ["w niedzielę", "w poniedziałek", "we wtorek", "w środę", "w czwartek", "w piątek", "w sobotę"];
+const PL_DAYS_SHORT = ["nd.", "pon.", "wt.", "śr.", "czw.", "pt.", "sob."];
+const PL_MONTHS = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"];
+const dObj = (date) => new Date(date + "T12:00:00");
+const dayName = (date) => PL_DAYS[dObj(date).getDay()];
+const dayShort = (date) => PL_DAYS_SHORT[dObj(date).getDay()] + " " + dObj(date).getDate() + "." + (dObj(date).getMonth() + 1);
+const dayLong = (date) => dayName(date) + ", " + dObj(date).getDate() + " " + PL_MONTHS[dObj(date).getMonth()];
+
+const TYPE_LABEL = {place: "Miejsce", outing: "Wycieczka", event: "Wydarzenie", food: "Jedzenie", run: "Bieg", shopping: "Zakupy", evening: "Wieczór", logistics: "Logistyka"};
+const TYPE_PLURAL = {place: "Miejsca", outing: "Wycieczki", event: "Wydarzenia", evening: "Wieczór", shopping: "Zakupy", run: "Bieg"};
+const TAG_LABEL = {outdoor: "na zewnątrz", view: "widok", rain: "na deszcz", free: "za darmo", active: "aktywnie", food: "jedzenie", photo: "zdjęcia", story: "historia", kids: "dla dzieci", paid: "płatne"};
+const SLOT_LABEL = {run: "Bieg", breakfast: "Śniadanie", quest: "Mikołajki", morning: "Przedpołudnie", lunch: "Obiad", afternoon: "Popołudnie", sunset: "Zachód słońca", evening: "Wieczór", arrival: "Przyjazd", luggage: "Bagaże", departure: "Wyjazd", event: "Wydarzenie"};
+const REASONS = [["rain", "Gdy pada"], ["tired", "Gdy jesteśmy zmęczeni"], ["closed", "Gdy zamknięte"], ["more", "Gdy mamy jeszcze siłę"]];
+const REASON_LABEL = {rain: "Gdy pada", tired: "Gdy jesteśmy zmęczeni", closed: "Gdy zamknięte", more: "Gdy mamy jeszcze siłę"};
+const CONF = {confirmed: ["ok", "potwierdzone"], pattern: ["warn", "wzorzec"], call_first: ["alert", "zadzwoń wcześniej"]};
+const CONF_RANK = {confirmed: 0, pattern: 1, call_first: 2};
+const STORY_LABEL = {fact: "fakt", legend: "legenda", disputed: "sporne"};
+const SOURCE_LABEL = {hours: "godziny", price: "ceny", story: "historia", event: "wydarzenie", transport: "transport"};
+const PROOF_LABEL = {photo: "zdjęcie", word: "słowo", taste: "smak", sketch: "szkic", count: "policzcie"};
+const RING_ORDER = ["0", "5", "10", "20", "ride"];
+const ringOf = (c) => String(c.ring === undefined || c.ring === null ? "" : c.ring);
+const ringRank = (c) => { const i = RING_ORDER.indexOf(ringOf(c)); return i < 0 ? 9 : i; };
+const ringLabel = (c) => {
+  const r = ringOf(c);
+  if (r === "ride") return "dojazd";
+  if (r === "0") return "na miejscu";
+  if (r === "5" || r === "10" || r === "20") return (c.walk_min ? c.walk_min : "do " + r) + " min pieszo";
+  return "";
+};
+const MEALS = [["breakfast", "Śniadanie"], ["lunch", "Obiad"], ["dinner", "Kolacja"], ["snack", "Przekąska"], ["sweet", "Słodkie"], ["late", "Późnym wieczorem"], ["other", "O każdej porze"]];
+const NOW_FILTERS = [
+  {id: "outdoor", label: "Na zewnątrz", test: (c) => hasTag(c, "outdoor")},
+  {id: "rain", label: "Na deszcz", test: (c) => hasTag(c, "rain")},
+  {id: "food", label: "Jedzenie", test: (c) => c.type === "food" || hasTag(c, "food")},
+  {id: "tired", label: "Zmęczeni", test: (c) => ["0", "5", "10"].includes(ringOf(c)) && !hasTag(c, "active") && !(Number(c.duration_min) > 90)},
+  {id: "free", label: "Za darmo", test: (c) => isFree(c)}
+];
+const AREAS = [["Kalsa", "p01"], ["Quattro Canti", "p15"], ["Katedra", "p23"], ["Teatro Massimo", "p26"], ["Mondello", "o01"], ["Monreale", "o03"]];
+const QUICK = ["co na popołudnie blisko nas?", "obiad w okolicy", "zamień jutro z dziś"];
+const STATUSES = ["planned", "done", "skipped"];
+const TABS = ["plan", "przewodnik", "jedzenie", "zabawy", "awaryjne"];
+const GUIDE_TYPES = ["place", "outing", "event", "evening", "shopping", "run"];
+const LS_KEY = "palermo-guide-state-v1";
+
+/* ---------- data ---------- */
+let DATA = null;
+const CARDS = new Map();
+const BLOCKS = new Map();   // id -> {block, home}
+const MISSIONS = new Map();
+let DATES = [];
+const SLOTS = {};   // date -> ids of that day's slots, in the schedule's order (fixed)
+const hasTag = (c, t) => Array.isArray(c.tags) && c.tags.includes(t);
+const isFree = (c) => hasTag(c, "free") || (!hasTag(c, "paid") && ["place", "outing", "event", "evening", "run"].includes(c.type) && c.price && Number(c.price.family_total) === 0);
+
+function indexData(data) {
+  DATA = data;
+  CARDS.clear(); BLOCKS.clear(); MISSIONS.clear();
+  (data.cards || []).forEach((c) => { if (c && typeof c.id === "string") CARDS.set(c.id, c); });
+  (data.missions || []).forEach((m) => { if (m && typeof m.id === "string") MISSIONS.set(m.id, m); });
+  const days = (data.schedule && data.schedule.days) || [];
+  DATES = days.map((d) => d.date);
+  Object.keys(SLOTS).forEach((k) => { delete SLOTS[k]; });
+  days.forEach((d) => {
+    SLOTS[d.date] = (d.blocks || []).map((b) => b.id);
+    (d.blocks || []).forEach((b) => BLOCKS.set(b.id, {block: b, home: d.date}));
+  });
+  SECRET.orig = null;
+  applySecret();
+}
+/* Where a card is, for straight-line distances. Cards without a place of their own sit at the base. */
+function posOf(card) {
+  const ok = (v) => typeof v === "number" && isFinite(v) && v !== 0;
+  if (card && ok(card.lat) && ok(card.lon)) return {lat: card.lat, lon: card.lon};
+  const o = (DATA.meta && DATA.meta.origin) || {};
+  if (card && ringOf(card) === "0" && ok(o.lat) && ok(o.lon)) return {lat: o.lat, lon: o.lon};
+  return null;
+}
+function distM(a, b) {
+  const R = 6371000, rad = Math.PI / 180, dLat = (b.lat - a.lat) * rad, dLon = (b.lon - a.lon) * rad;
+  const x = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(x));
+}
+const dayOf = (date) => DATA.schedule.days.find((d) => d.date === date);
+
+/* ---------- editions ----------
+   "family" is the parents' page. "kids" is the second copy for the children: the same page, but a riddle's
+   answer stays hidden until a parent opens the answers on that phone with the parents' word.
+   guide/tools/build_kids_edition.py writes the kids' copy by changing this one line. */
+const EDITION = "family";
+const RIDDLES = {key: "palermo-guide-riddles"};
+function riddlesOpen() {
+  if (EDITION !== "kids") return true;
+  try { return localStorage.getItem(RIDDLES.key) === "1"; } catch (e) { return false; }
+}
+
+/* ---------- offline copy ----------
+   Off on the artifact host. The standalone build for a static host (build_kids_edition.py --site) turns
+   this on and ships sw.js, a service worker that keeps the page, its data and its pictures on the phone,
+   so the page opens with no network after one visit with a network. */
+const OFFLINE = true;
+const OFFLINE_SEEN = "palermo-guide-offline";
+let offlineState = "none";
+function initOffline() {
+  if (!OFFLINE) return;
+  if (!("serviceWorker" in navigator)) { offlineState = "failed"; return; }
+  offlineState = "saving";
+  const done = (state) => { offlineState = state; if (activeTab === "awaryjne") renderActive(true); };
+  navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(() => {
+    done("ready");
+    let seen = false;
+    try { seen = localStorage.getItem(OFFLINE_SEEN) === "1"; localStorage.setItem(OFFLINE_SEEN, "1"); } catch (e) {}
+    if (!seen) toast("Przewodnik zapisany w telefonie. Działa bez internetu.");
+  }).catch((e) => { if (window.console && console.error) console.error(e); done("failed"); });
+}
+
+/* ---------- the Mikołajki surprise ----------
+   Until Sunday 6 Dec 09:00 the expedition's card, its block note and its clues show a teaser only,
+   so that the children can browse the guide. A parent can open it on one phone with a word;
+   that choice stays in this phone's localStorage and never goes to the shared store. */
+const SECRET = {card: "e06", block: "sun-quest", track: "mikolajki", until: "2026-12-06T09:00", key: "palermo-guide-parent", word: "renifer", orig: null, locked: null};
+function secretLocked() {
+  const n = palermoNow();
+  if (n.date + "T" + n.time >= SECRET.until) return false;
+  try { return localStorage.getItem(SECRET.key) !== "1"; } catch (e) { return true; }
+}
+function applySecret() {
+  const c = CARDS.get(SECRET.card), bl = BLOCKS.get(SECRET.block);
+  const lock = secretLocked();
+  SECRET.locked = lock;
+  if (!c) return;
+  if (!SECRET.orig) SECRET.orig = {card: Object.assign({}, c), block: bl ? Object.assign({}, bl.block) : null};
+  Object.keys(c).forEach((k) => { delete c[k]; });
+  Object.assign(c, SECRET.orig.card);
+  if (bl && SECRET.orig.block) { Object.keys(bl.block).forEach((k) => { delete bl.block[k]; }); Object.assign(bl.block, SECRET.orig.block); }
+  if (lock) {
+    const hours = {};
+    Object.keys(c.hours || {}).forEach((d) => { hours[d] = Object.assign({}, c.hours[d], {note: ""}); });
+    Object.assign(c, {kicker: "Niespodzianka na niedzielny poranek.", description: "Co tu jest, okaże się w niedzielę rano. Karta odsłoni się w niedzielę o 9:00.",
+      story: null, riddle: null, tips: [], missions: [], keywords: ["Mikołajki", "Mikołaj", "niespodzianka"], image: null, address: "", lat: null, lon: null, map_url: "", ring: "0", walk_min: null, hours: hours, sources: []});
+    if (bl) Object.assign(bl.block, {note: "Niespodzianka. Szczegóły odsłonią się w niedzielę o 9:00.", alternatives: []});
+  }
+  SEARCH_IX.clear();
+}
+
+/* ---------- time ---------- */
+function palermoNow() {
+  let dbg = null;
+  try { dbg = localStorage.getItem("palermo-guide-debug-now"); } catch (e) { dbg = null; }
+  if (dbg && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(dbg)) return {date: dbg.slice(0, 10), time: dbg.slice(11, 16)};
+  try {
+    const parts = new Intl.DateTimeFormat("en-GB", {timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false}).formatToParts(new Date());
+    const p = {};
+    parts.forEach((x) => { p[x.type] = x.value; });
+    return {date: p.year + "-" + p.month + "-" + p.day, time: (p.hour === "24" ? "00" : p.hour) + ":" + p.minute};
+  } catch (e) {
+    const d = new Date(), z = (n) => String(n).padStart(2, "0");
+    return {date: d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()), time: z(d.getHours()) + ":" + z(d.getMinutes())};
+  }
+}
+const inTrip = (date) => DATES.includes(date);
+const currentDate = (now) => (inTrip(now.date) ? now.date : DATES[0]);
+
+/* ---------- opening hours ---------- */
+/* Hours that no source confirms for the date never read as a plain "otwarte": the entry's
+   `unconfirmed` flag, or the card's call_first confidence, turns them into a soft label,
+   and the times come back separately so they can be shown muted. */
+function softLabel(card, e) {
+  if (card.confidence === "call_first") return "zadzwoń wcześniej";
+  if (e && e.unconfirmed === true) return "wg zwykłego rozkładu, niepotwierdzone";
+  return "";
+}
+function openInfo(card, date, tmin) {
+  const e = (card.hours && card.hours[date]) || {};
+  const soft = softLabel(card, e);
+  if (e.status === "always") return {state: "open", text: "zawsze otwarte"};
+  if (e.status === "closed") return {state: "closed", text: soft ? "zamknięte wg rozkładu, " + (card.confidence === "call_first" ? soft : "niepotwierdzone") : "zamknięte"};
+  if (e.status === "open") {
+    const o = toMin(e.open), c0 = toMin(e.close), le = toMin(e.last_entry);
+    if (o === null && c0 === null) return soft ? {state: "unsure", text: soft, times: ""} : {state: "open", text: "otwarte"};
+    let c = c0;
+    if (c !== null && o !== null && c <= o) c += 1440;
+    let last = le !== null ? le : c;
+    if (last !== null && o !== null && last < o) last += 1440;
+    if (o !== null && tmin < o) return soft ? {state: "later", text: soft, times: "od " + e.open} : {state: "later", text: "otwarte od " + e.open};
+    if (last !== null && tmin > last) return {state: "closed", text: le !== null ? "wejście było do " + e.last_entry : "zamknięte od " + e.close};
+    const until = le !== null ? "wejście do " + e.last_entry : (c0 !== null ? "do " + e.close : "");
+    if (soft) return {state: "unsure", text: soft, times: until};
+    return {state: "open", text: le !== null ? until : (until ? "otwarte " + until : "otwarte")};
+  }
+  return {state: "unknown", text: "godziny niepewne"};
+}
+/* One day's hours for the full card view, as nodes. */
+function hoursNodes(card, e) {
+  e = e || {};
+  const soft = softLabel(card, e);
+  if (e.status === "always") return ["zawsze otwarte"];
+  if (e.status === "closed") return [soft ? "zamknięte wg rozkładu, " + (card.confidence === "call_first" ? soft : "niepotwierdzone") : "zamknięte"];
+  if (e.status === "open") {
+    let t = (e.open || "?") + "–" + (e.close || "?");
+    if (e.last_entry) t += ", ostatnie wejście " + e.last_entry;
+    return soft ? [soft + " ", h("span", {class: "muted-t"}, "(" + t + ")")] : [t];
+  }
+  return ["brak potwierdzonych godzin"];
+}
+
+/* ---------- state ---------- */
+/* v2: the slots of the schedule are fixed (time, label, pinned flag); what moves is a slot's
+   content {cards, status, alt, src}. `src` is the block the content was planned for: its
+   alternative `alt` and its notes travel with the content. v1 kept an order of blocks per day. */
+let S = null;
+function defaultState() {
+  const s = {v: 2, blocks: {}, missions: {}};
+  BLOCKS.forEach(({block}, id) => { s.blocks[id] = {cards: (block.default || []).filter((c) => CARDS.has(c)), status: "planned", alt: null, src: id}; });
+  return s;
+}
+function migrateV1(raw) {
+  const out = {v: 2, blocks: {}, missions: raw.missions};
+  const rb = isObj(raw.blocks) ? raw.blocks : {};
+  const content = (id) => {
+    const r = isObj(rb[id]) ? rb[id] : {};
+    return {cards: Array.isArray(r.cards) ? r.cards : (BLOCKS.get(id).block.default || []), status: r.status, alt: r.alt, src: id};
+  };
+  const movable = (id) => typeof id === "string" && BLOCKS.has(id) && !BLOCKS.get(id).block.pinned;
+  BLOCKS.forEach((v, id) => { if (v.block.pinned) out.blocks[id] = content(id); });
+  const order = isObj(raw.order) ? raw.order : {};
+  const placed = new Set(), free = [], left = [];
+  DATES.forEach((d) => {
+    const slots = SLOTS[d].filter(movable), came = [];
+    (Array.isArray(order[d]) ? order[d] : []).forEach((id) => { if (movable(id) && !placed.has(id)) { placed.add(id); came.push(id); } });
+    slots.forEach((slot, i) => { if (i < came.length) out.blocks[slot] = content(came[i]); else free.push(slot); });
+    came.slice(slots.length).forEach((id) => left.push(id));
+  });
+  BLOCKS.forEach((v, id) => { if (movable(id) && !placed.has(id)) left.push(id); });
+  /* a block listed nowhere goes back to its own slot when that is free, the rest fill what is left */
+  left.slice().forEach((id) => { const i = free.indexOf(id); if (i >= 0) { free.splice(i, 1); left.splice(left.indexOf(id), 1); out.blocks[id] = content(id); } });
+  left.forEach((id) => { const slot = free.shift(); if (slot) out.blocks[slot] = content(id); });
+  return out;
+}
+function normalize(raw) {
+  const s = defaultState();
+  if (!isObj(raw)) return s;
+  if (raw.v !== 2) raw = migrateV1(raw);
+  const rb = isObj(raw.blocks) ? raw.blocks : {};
+  Object.keys(s.blocks).forEach((id) => {
+    const r = rb[id], b = BLOCKS.get(id).block;
+    if (!isObj(r)) return;
+    if (STATUSES.includes(r.status)) s.blocks[id].status = r.status;
+    if (b.pinned) return;
+    if (Array.isArray(r.cards)) s.blocks[id].cards = r.cards.filter((c) => typeof c === "string" && CARDS.has(c)).slice(0, 8);
+    const src = typeof r.src === "string" && BLOCKS.has(r.src) && !BLOCKS.get(r.src).block.pinned ? r.src : id;
+    s.blocks[id].src = src;
+    const alt = (BLOCKS.get(src).block.alternatives || [])[r.alt];
+    if (Number.isInteger(r.alt) && alt && sameArr((alt.cards || []).filter((c) => CARDS.has(c)), s.blocks[id].cards)) s.blocks[id].alt = r.alt;
+  });
+  if (isObj(raw.missions)) MISSIONS.forEach((m, id) => { if (raw.missions[id] === true) s.missions[id] = true; });
+  return s;
+}
+function loadLocal() {
+  try { return JSON.parse(localStorage.getItem(LS_KEY) || "null"); } catch (e) { return null; }
+}
+function saveLocal() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) { /* storage is a convenience only */ }
+}
+function applyPatch(target, patch) {
+  Object.keys(patch).forEach((k) => {
+    if (isObj(patch[k]) && isObj(target[k])) applyPatch(target[k], patch[k]);
+    else target[k] = clone(patch[k]);
+  });
+  return target;
+}
+function inverseOf(patch, target) {
+  const inv = {};
+  Object.keys(patch).forEach((k) => {
+    if (isObj(patch[k]) && isObj(target[k])) inv[k] = inverseOf(patch[k], target[k]);
+    else inv[k] = target[k] === undefined ? (typeof patch[k] === "boolean" ? false : null) : clone(target[k]);
+  });
+  return inv;
+}
+/* The one entry point for a change of plan or missions. Returns the patch that undoes it. */
+function commit(patch) {
+  const inverse = inverseOf(patch, S);
+  applyPatch(S, patch);
+  saveLocal();
+  queueRemote(patch);
+  if (activeTab === "plan" || activeTab === "zabawy") renderActive(true);
+  return inverse;
+}
+
+/* ---------- capabilities: store and telemetry ---------- */
+const cap = (n) => {
+  try { return (window.claude && window.claude.use) ? Promise.resolve(window.claude.use(n)).catch(() => null) : Promise.resolve(null); }
+  catch (e) { return Promise.resolve(null); }
+};
+let db = null, dbPending = true, stateDoc = null, remoteExists = false, remoteOld = false, storeOff = false;
+let pending = null, writing = false, flushTimer = null, snapSeq = 0, lastSnap = null, syncNote = "", loadTimer = null;
+let sample = null;
+
+function setSyncNote(t) {
+  if (syncNote === t) return;
+  syncNote = t;
+  if (activeTab === "plan" || activeTab === "awaryjne") renderActive(true);
+}
+function adoptRemote(data) {
+  const next = normalize(data);
+  if (JSON.stringify(next) === JSON.stringify(S)) return;
+  S = next;
+  saveLocal();
+  if (activeTab === "plan" || activeTab === "zabawy") renderActive(true);
+}
+function initStore(ns) {
+  dbPending = false;
+  db = ns || null;
+  if (!db) { evBuffer.length = 0; if (activeTab === "awaryjne") renderActive(true); return; }
+  try { stateDoc = db.doc("state/schedule"); } catch (e) { db = null; return; }
+  evBuffer.splice(0).forEach(sendEvent);
+  loadTimer = setTimeout(() => setSyncNote("Nie udało się jeszcze połączyć z zapisanym planem. To, co widać, może być nieaktualne."), 10000);
+  stateDoc.onSnapshot((snap) => {
+    snapSeq++;
+    if (!snap.metadata || !snap.metadata.fromCache) { clearTimeout(loadTimer); setSyncNote(""); }
+    remoteExists = !!snap.exists;
+    lastSnap = snap.exists ? snap.data() : null;
+    remoteOld = !!(lastSnap && lastSnap.v !== 2);
+    if (snap.exists && !pending && !writing) adoptRemote(lastSnap);
+  }, () => {
+    clearTimeout(loadTimer);
+    storeOff = true;
+    setSyncNote("Plan zapisuje się teraz tylko na tym telefonie.");
+  });
+  if (activeTab === "awaryjne") renderActive(true);
+}
+function queueRemote(patch) {
+  if (!db || storeOff) return;
+  pending = pending ? applyPatch(pending, patch) : clone(patch);
+  clearTimeout(flushTimer);
+  flushTimer = setTimeout(flush, 350);
+}
+function flush() {
+  if (!db || storeOff || writing || !pending) return;
+  const patch = pending, seqAtStart = snapSeq;
+  pending = null;
+  writing = true;
+  /* an older (v1) document is replaced whole, so its shape never mixes with the new one */
+  const write = () => (remoteExists && !remoteOld ? stateDoc.update(patch) : stateDoc.set(clone(S)));
+  write().catch((e) => {
+    const code = e && e.code;
+    if (code === "unavailable") return new Promise((res) => setTimeout(res, 800 + Math.random() * 1200)).then(write);
+    if (code === "invalid_argument" && remoteExists) return stateDoc.set(clone(S));
+    throw e;
+  }).then(() => { remoteExists = true; remoteOld = false; }).catch(() => {
+    storeOff = true;
+    setSyncNote("Plan zapisuje się teraz tylko na tym telefonie.");
+  }).then(() => {
+    writing = false;
+    if (pending) flush();
+    else if (!storeOff && snapSeq > seqAtStart && lastSnap) adoptRemote(lastSnap);
+  });
+}
+
+const evBuffer = [];
+let evChain = Promise.resolve(), evCount = 0, evOff = false, activeTab = "plan";
+function sendEvent(ev) {
+  if (!db || evOff || evCount >= 600) return;
+  evCount++;
+  const id = "e" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  evChain = evChain.then(() => db.collection("events").doc(id).set(ev)).catch((e) => {
+    const code = e && e.code;
+    if (code !== "unavailable" && code !== "resource_exhausted") evOff = true;
+  });
+}
+/* Telemetry: which action, on which card or block, in which tab. No names, no location. Dropped when there is no store. */
+function track(type, extra) {
+  const ev = Object.assign({type: type, ts: new Date().toISOString(), tab: activeTab}, extra || {});
+  if (dbPending) { if (evBuffer.length < 30) evBuffer.push(ev); return; }
+  sendEvent(ev);
+}
+window.addEventListener("error", (e) => { track("error", {msg: String((e && e.message) || "error").slice(0, 200)}); });
+
+/* ---------- toast and sheets (no alert/confirm/prompt) ---------- */
+let toastTimer = null;
+function toast(text, action) {
+  const el = $("#toast");
+  clearTimeout(toastTimer);
+  fill(el, h("span", null, text), action ? h("button", {type: "button", onclick: () => { el.hidden = true; action.fn(); }}, action.label) : null);
+  el.hidden = false;
+  toastTimer = setTimeout(() => { el.hidden = true; }, action ? 6000 : 3500);
+}
+const sheetStack = [];
+function openSheet(title, opts) {
+  opts = opts || {};
+  const body = h("div", {class: "sheet-body"});
+  const closeBtn = h("button", {type: "button", class: "sheet-close", "aria-label": "Zamknij", onclick: () => api.close()}, "×");
+  const sheet = h("div", {class: "sheet" + (opts.full ? " full" : ""), role: "dialog", "aria-modal": "true", "aria-label": title},
+    h("div", {class: "sheet-head"}, h("h2", null, title), closeBtn), body);
+  const overlay = h("div", {class: "overlay", onclick: (e) => { if (e.target === overlay) api.close(); }}, sheet);
+  const prevFocus = document.activeElement;
+  const api = {
+    body: body,
+    close() {
+      const i = sheetStack.indexOf(api);
+      if (i < 0) return;
+      sheetStack.splice(i, 1);
+      overlay.remove();
+      if (prevFocus && prevFocus.isConnected && prevFocus.focus) prevFocus.focus({preventScroll: true});
+    }
+  };
+  sheetStack.push(api);
+  $("#sheets").append(overlay);
+  closeBtn.focus({preventScroll: true});
+  return api;
+}
+function closeAllSheets() { sheetStack.slice().reverse().forEach((s) => s.close()); }
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && sheetStack.length) sheetStack[sheetStack.length - 1].close(); });
+
+/* ---------- shared card pieces ---------- */
+function badge(kind, text) { return h("span", {class: "badge b-" + kind}, text); }
+function confBadge(conf) { const c = CONF[conf]; return c ? badge(c[0], c[1]) : null; }
+function cardBadges(card) {
+  return h("span", {class: "badges"}, confBadge(card.confidence), isFree(card) ? badge("free", "wstęp wolny") : null, hasTag(card, "rain") ? badge("rain", "na deszcz") : null);
+}
+function imgOf(card) {
+  const f = card.image && typeof card.image.file === "string" ? card.image.file : "";
+  return /^[A-Za-z0-9_\-./]+$/.test(f) && f.indexOf("..") < 0 && f[0] !== "/" ? f : null;
+}
+function thumb(card) {
+  const label = () => [h("span", null, TYPE_LABEL[card.type] || "Karta"), h("small", null, "bez zdjęcia")];
+  const box = h("span", {class: "thumb ph-" + card.type, "aria-hidden": "true"}, label());
+  const f = imgOf(card);
+  if (f) {
+    const img = h("img", {src: f, alt: "", loading: "lazy", decoding: "async"});
+    img.addEventListener("error", () => { box.classList.remove("has-img"); box.replaceChildren(...label()); });
+    box.classList.add("has-img");
+    box.replaceChildren(img);
+  }
+  return box;
+}
+function stateSpan(info) { return h("span", {class: "tile-state st-" + info.state}, info.text, info.times ? h("span", {class: "muted-t"}, " " + info.times) : null); }
+function cardTile(card, extra) {
+  const meta = [TYPE_LABEL[card.type], ringLabel(card), card.area].filter(Boolean).join(" · ");
+  return h("button", {type: "button", class: "tile", onclick: () => openCard(card.id)},
+    thumb(card),
+    h("span", {class: "tile-body"},
+      h("span", {class: "tile-title"}, card.title),
+      card.kicker ? h("span", {class: "tile-kicker"}, card.kicker) : null,
+      h("span", {class: "tile-meta"}, meta),
+      extra || null,
+      cardBadges(card)));
+}
+function liveState(card) {
+  const now = palermoNow();
+  return inTrip(now.date) ? stateSpan(openInfo(card, now.date, toMin(now.time))) : null;
+}
+function reportProblem(ref) {
+  track("problem", ref);
+  if (!db || storeOff) { toast("Zgłoszenia zapisują się tylko w opublikowanym przewodniku."); return; }
+  toast("Zgłoszono problem.", {label: "Dopisz notatkę", fn: () => {
+    const sh = openSheet("Co jest nie tak?");
+    const ta = h("textarea", {id: "problem-note", class: "field", maxlength: "200", placeholder: "Na przykład: zamknięte mimo godzin z karty", "aria-label": "Krótka notatka"});
+    sh.body.append(ta, h("button", {type: "button", class: "btn btn-accent btn-block", onclick: () => {
+      const note = ta.value.trim().slice(0, 200);
+      if (note) track("problem", Object.assign({note: note}, ref));
+      sh.close();
+      if (note) toast("Dziękujemy, notatka dodana.");
+    }}, "Dodaj notatkę"), h("p", {class: "fine"}, "Bez imion i bez lokalizacji. Notatka trafia do autora przewodnika."));
+  }});
+}
+
+/* ---------- full card ---------- */
+function openCard(id) {
+  const card = CARDS.get(id);
+  if (!card) return;
+  track("card_open", {card: id});
+  const now = palermoNow();
+  const sh = openSheet(TYPE_LABEL[card.type] || "Karta", {full: true});
+  const b = sh.body;
+
+  const f = imgOf(card);
+  const fig = h("figure", {class: "media"});
+  const panel = () => h("div", {class: "panel ph-" + card.type}, h("span", null, TYPE_LABEL[card.type] || "Karta"), h("small", null, "bez zdjęcia"));
+  if (f) {
+    const img = h("img", {src: f, alt: card.title});
+    const credit = [card.image.author ? "Fot. " + card.image.author : "", card.image.license || ""].filter(Boolean).join(", ");
+    const credEl = h("figcaption", null, credit || "Zdjęcie", httpsUrl(card.image.file_page) ? " · " : null, extLink(card.image.file_page, "źródło zdjęcia"));
+    img.addEventListener("error", () => fig.replaceChildren(panel()));
+    fig.append(img, credEl);
+  } else fig.append(panel());
+  b.append(fig);
+
+  b.append(h("div", {class: "stack"},
+    h("h3", {class: "card-title"}, card.title),
+    card.kicker ? h("p", {class: "card-kicker"}, card.kicker) : null,
+    cardBadges(card),
+    h("p", {class: "fine"}, [ringLabel(card), card.area, card.duration_min ? "ok. " + card.duration_min + " min na miejscu" : ""].filter(Boolean).join(" · "))));
+
+  if (card.confidence === "call_first") {
+    b.append(h("p", {class: "callout"}, h("strong", null, "Zadzwoń wcześniej. "), "Żadne źródło nie potwierdza godzin na te dni.", card.phone ? " Telefon: " : null, card.phone ? telLink(card.phone) : null));
+  }
+  if (card.description) b.append(h("p", null, card.description));
+
+  b.append(h("div", {class: "actions-2"},
+    extLink(card.map_url, "Pokaż na mapie", "btn"),
+    card.type === "logistics" ? h("button", {type: "button", class: "btn", onclick: () => sh.close()}, "Zamknij")
+      : h("button", {type: "button", class: "btn btn-accent", onclick: () => openAddToPlan(card.id)}, "Dodaj do planu")));
+  if (card.address) b.append(h("p", {class: "fine"}, card.address, card.phone && card.confidence !== "call_first" ? " · tel. " : null, card.phone && card.confidence !== "call_first" ? telLink(card.phone) : null));
+
+  /* hours for every day of the trip */
+  const dl = h("dl", {class: "kv"});
+  DATES.forEach((d) => {
+    const e = (card.hours && card.hours[d]) || {};
+    const today = d === now.date;
+    dl.append(h("dt", {class: today ? "today" : null}, dayShort(d) + (today ? " (dziś)" : "")),
+      h("dd", {class: today ? "today" : null}, hoursNodes(card, e), e.note ? h("span", {class: "fine"}, " · " + e.note) : null));
+  });
+  b.append(h("section", {class: "box"}, h("h3", {class: "h-sub"}, "Godziny"), dl,
+    card.confidence === "pattern" ? h("p", {class: "fine"}, "Godziny według zwykłego wzorca dla tego dnia tygodnia, bez potwierdzenia na konkretną datę.") : null));
+
+  /* price for the family */
+  if (card.price) {
+    const p = card.price, total = Number(p.family_total);
+    const zero = total === 0 && !Number(p.adult) && !Number(p.age14) && !Number(p.age11);
+    b.append(h("section", {class: "box"}, h("h3", {class: "h-sub"}, "Cena dla rodziny"),
+      zero ? h("p", {class: "price-big"}, card.type === "food" || card.type === "shopping" || card.type === "logistics" ? "Bez biletu" : "Wstęp wolny")
+           : h("p", {class: "price-big"}, euro(total), h("span", {class: "fine"}, " za 2 dorosłych, 14 i 11 lat")),
+      zero ? null : h("p", {class: "fine"}, "dorosły " + euro(p.adult) + " · 14 lat " + euro(p.age14) + " · 11 lat " + euro(p.age11)),
+      p.note ? h("p", {class: "fine"}, p.note) : null));
+  }
+  if (card.booking && card.booking.needed) {
+    b.append(h("p", {class: "callout"}, h("strong", null, "Potrzebna rezerwacja. "), card.booking.note || "", " ", extLink(card.booking.url, "Zarezerwuj")));
+  }
+
+  if (card.story && card.story.text) {
+    b.append(h("section", {class: "box"},
+      h("div", {class: "spread"}, h("h3", {class: "h-sub"}, "Opowieść"), STORY_LABEL[card.story.label] ? h("span", {class: "badge plain " + (card.story.label === "fact" ? "b-ok" : "b-warn")}, STORY_LABEL[card.story.label]) : null),
+      h("p", {class: "story"}, card.story.text),
+      httpsUrl(card.story.source_url) ? h("p", {class: "fine"}, extLink(card.story.source_url, "źródło opowieści")) : null));
+  }
+  if (card.riddle && card.riddle.q) {
+    const ans = h("p", {class: "riddle-a", hidden: true}, card.riddle.a || "");
+    const btn = h("button", {type: "button", class: "btn", "aria-expanded": "false", onclick: () => {
+      ans.hidden = !ans.hidden;
+      btn.setAttribute("aria-expanded", String(!ans.hidden));
+      btn.textContent = ans.hidden ? "Pokaż odpowiedź" : "Ukryj odpowiedź";
+    }}, "Pokaż odpowiedź");
+    b.append(riddlesOpen()
+      ? h("section", {class: "box"}, h("h3", {class: "h-sub"}, "Zagadka"), h("p", null, card.riddle.q), btn, ans)
+      : h("section", {class: "box"}, h("h3", {class: "h-sub"}, "Zagadka"), h("p", null, card.riddle.q), h("p", {class: "fine"}, "Odpowiedź poznacie na miejscu. Znają ją mama i tata.")));
+  }
+  if (Array.isArray(card.tips) && card.tips.length) {
+    b.append(h("section", {class: "box"}, h("h3", {class: "h-sub"}, "Wskazówki"), h("ul", {class: "tips stack"}, card.tips.map((t) => h("li", null, t)))));
+  }
+  const ms = (card.missions || []).map((mid) => MISSIONS.get(mid)).filter(Boolean);
+  if (ms.length) {
+    b.append(h("section", {class: "box"}, h("h3", {class: "h-sub"}, "Zadania w tym miejscu"),
+      h("ul", {class: "stack"}, ms.map((m) => h("li", null, (S.missions[m.id] ? "✓ " : "") + m.title + " · " + m.points + " pkt"))),
+      h("button", {type: "button", class: "linklike", onclick: () => { closeAllSheets(); go("zabawy"); }}, "Przejdź do zabaw")));
+  }
+  if (Array.isArray(card.sources) && card.sources.length) {
+    b.append(h("section", {class: "sources"}, h("h3", {class: "h-sub"}, "Źródła"),
+      card.sources.map((s) => h("p", null, (SOURCE_LABEL[s.what] || s.what || "źródło") + (s.fetched ? ", sprawdzono " + s.fetched : "") + ": ", extLink(s.url, String(s.url || "").replace(/^https:\/\/(www\.)?/, "").slice(0, 60)) || String(s.url || "")))));
+  }
+  b.append(h("button", {type: "button", class: "btn btn-quiet", onclick: () => reportProblem({card: card.id})}, "Coś się nie zgadza w tej karcie"));
+}
+
+/* ---------- plan: actions ---------- */
+/* An alternative may happen at its own time (contract amendment of 2026-12-03). */
+function timesOf(block, alt) {
+  if (alt && alt.start) return {start: alt.start, end: alt.end || ""};
+  return {start: block.start || "", end: block.end || ""};
+}
+const slotDate = (id) => BLOCKS.get(id).home;
+/* The alternative a slot's content came from, read from the block it was planned for. */
+function contentAlt(st) {
+  const src = BLOCKS.get(st.src);
+  return st.alt !== null && src ? (src.block.alternatives || [])[st.alt] || null : null;
+}
+/* A slot keeps its own clock time; only an alternative of the slot itself may bring another. */
+function slotTimes(id) {
+  const st = S.blocks[id];
+  return timesOf(BLOCKS.get(id).block, st.src === id ? contentAlt(st) : null);
+}
+function slotName(id) {
+  const b = BLOCKS.get(id).block;
+  return dayShort(slotDate(id)) + ", " + (b.start || "") + " " + (SLOT_LABEL[b.slot] || "");
+}
+function titlesOf(ids) { return ids.map((c) => (CARDS.get(c) || {}).title).filter(Boolean).join(", "); }
+function undoToast(text, inverse) { toast(text, {label: "Cofnij", fn: () => commit(inverse)}); }
+function setStatus(id, status) {
+  const cur = S.blocks[id].status, next = cur === status ? "planned" : status;
+  const inv = commit({blocks: {[id]: {status: next}}});
+  if (next === "done") track("block_done", {block: id});
+  if (next === "skipped") track("block_skip", {block: id});
+  undoToast(next === "done" ? "Oznaczone jako zrobione." : next === "skipped" ? "Pominięte." : "Z powrotem w planie.", inv);
+}
+function setCards(id, cards, alt, evType, evExtra) {
+  const inv = commit({blocks: {[id]: {cards: cards.slice(), alt: alt === undefined ? null : alt, status: "planned", src: id}}});
+  track(evType, Object.assign({block: id, cards: cards.join(",")}, evExtra || {}));
+  undoToast("Plan zmieniony.", inv);
+}
+/* Exchange what two slots hold: cards, chosen alternative and status. Times stay with the slots. */
+function swapSlots(a, b) {
+  const A = clone(S.blocks[a]), B = clone(S.blocks[b]);
+  const inv = commit({blocks: {[a]: B, [b]: A}});
+  track("block_move", {block: a, to: b});
+  return inv;
+}
+function neighbour(id, dir) {
+  const list = SLOTS[slotDate(id)];
+  for (let i = list.indexOf(id) + dir; i >= 0 && i < list.length; i += dir) if (!BLOCKS.get(list[i]).block.pinned) return list[i];
+  return null;
+}
+
+function cardPicker(onPick) {
+  const list = h("div", {class: "stack"});
+  const input = h("input", {type: "search", id: "picker-q", class: "field", placeholder: "Szukaj w przewodniku", "aria-label": "Szukaj karty", autocomplete: "off"});
+  const draw = () => {
+    const q = input.value.trim();
+    const pool = Array.from(CARDS.values()).filter((c) => c.type !== "logistics");
+    const all = q ? searchCards(pool, q) : pool.sort((a, b) => ringRank(a) - ringRank(b) || String(a.title).localeCompare(String(b.title), "pl"));
+    list.replaceChildren(...all.slice(0, 40).map((c) => h("button", {type: "button", class: "opt", onclick: () => onPick(c)},
+      h("span", {class: "opt-title"}, c.title), h("span", {class: "opt-note"}, [TYPE_LABEL[c.type], ringLabel(c), c.area].filter(Boolean).join(" · ")))));
+    if (!all.length) list.append(h("p", {class: "empty"}, "Brak kart o takiej nazwie."));
+  };
+  input.addEventListener("input", draw);
+  draw();
+  return h("div", {class: "stack"}, input, list);
+}
+
+function altFlag(cards, date, start) {
+  const t = toMin(start);
+  const bad = cards.map((c) => CARDS.get(c)).filter(Boolean).map((c) => ({c: c, info: t === null ? null : openInfo(c, date, t)}))
+    .filter((x) => x.info && (x.info.state === "closed" || x.info.state === "later"));
+  return bad.length ? "O tej porze zamknięte: " + bad.map((x) => x.c.title + (x.info.state === "later" ? " (otwarte " + (x.info.times || x.info.text.replace(/^otwarte /, "")) + ")" : "")).join(", ") : "";
+}
+function openSwap(id) {
+  const {block} = BLOCKS.get(id), st = S.blocks[id], date = slotDate(id);
+  const sh = openSheet("Zamień: " + (SLOT_LABEL[block.slot] || "blok") + " " + (block.start || ""), {full: true});
+  const b = sh.body;
+  b.append(h("p", {class: "fine"}, "Teraz w planie: " + (titlesOf(st.cards) || "wolny czas")));
+  const def = (block.default || []).filter((c) => CARDS.has(c));
+  if (!sameArr(def, st.cards) || st.alt !== null || st.src !== id) {
+    b.append(h("button", {type: "button", class: "opt", onclick: () => { sh.close(); setCards(id, def, null, "block_swap", {reason: "default"}); }},
+      h("span", {class: "opt-title"}, "Wróć do planu podstawowego"), h("span", {class: "opt-note"}, titlesOf(def) || "wolny czas")));
+  }
+  REASONS.forEach(([reason, label]) => {
+    const alts = (block.alternatives || []).map((a, i) => ({a: a, i: i})).filter((x) => x.a.reason === reason);
+    if (!alts.length) return;
+    b.append(h("section", {class: "stack"}, h("h3", {class: "h-sub"}, label), alts.map(({a, i}) => {
+      const cards = (a.cards || []).filter((c) => CARDS.has(c));
+      const own = timesOf(block, a);
+      const flag = altFlag(cards, date, own.start);
+      return h("button", {type: "button", class: "opt", "aria-pressed": st.src === id && st.alt === i ? "true" : null, onclick: () => { sh.close(); setCards(id, cards, i, "block_swap", {reason: reason}); }},
+        h("span", {class: "opt-title"}, titlesOf(cards) || a.note || "Bez karty"),
+        a.start ? h("span", {class: "opt-note"}, "O innej porze: " + own.start + (own.end ? "–" + own.end : "")) : null,
+        a.note && cards.length ? h("span", {class: "opt-note"}, a.note) : null,
+        flag ? h("span", {class: "opt-flag"}, flag) : null);
+    })));
+  });
+  b.append(h("section", {class: "stack"}, h("h3", {class: "h-sub"}, "Dowolna karta z przewodnika"),
+    cardPicker((c) => { sh.close(); setCards(id, [c.id], null, "block_replace", {}); })));
+}
+/* "Więcej": move what a slot holds. The sheet follows the content, so "wcześniej" can be tapped again. */
+function openBlockMenu(id) {
+  const sh = openSheet("Przenieś albo zgłoś");
+  let cur = id, day = slotDate(id);
+  const draw = () => {
+    const {block} = BLOCKS.get(cur), st = S.blocks[cur];
+    const up = neighbour(cur, -1), down = neighbour(cur, 1);
+    const def = (block.default || []).filter((c) => CARDS.has(c));
+    const targets = SLOTS[day].filter((x) => x !== cur && !BLOCKS.get(x).block.pinned);
+    fill(sh.body,
+      h("p", null, h("strong", null, titlesOf(st.cards) || "Wolny czas"), h("span", {class: "fine"}, " · teraz: " + slotName(cur))),
+      h("p", {class: "fine"}, "Godzina zostaje przy bloku. Zamienia się to, co w nim jest: karty, wybrany wariant i oznaczenie."),
+      h("div", {class: "actions-2"},
+        h("button", {type: "button", class: "btn", disabled: !up, onclick: () => { swapSlots(cur, up); cur = up; draw(); }}, "↑ Wcześniej"),
+        h("button", {type: "button", class: "btn", disabled: !down, onclick: () => { swapSlots(cur, down); cur = down; draw(); }}, "↓ Później")),
+      h("section", {class: "stack"}, h("h3", {class: "h-sub"}, "Zamień miejscami z blokiem"),
+        h("div", {class: "chips wrap"}, DATES.map((d) => h("button", {type: "button", class: "chip", "aria-pressed": String(d === day), onclick: () => { day = d; draw(); }}, dayName(d)))),
+        targets.map((t) => { const tb = BLOCKS.get(t).block; return h("button", {type: "button", class: "opt", "data-target": t, onclick: () => {
+          const from = cur, inv = swapSlots(cur, t);
+          sh.close(); openDays.add(slotDate(t)); renderActive(true);
+          undoToast("Zamienione: " + slotName(from) + " i " + slotName(t) + ".", inv);
+        }}, h("span", {class: "opt-title"}, (tb.start || "") + (tb.end ? "–" + tb.end : "") + " " + (SLOT_LABEL[tb.slot] || "")),
+          h("span", {class: "opt-note"}, "teraz: " + (titlesOf(S.blocks[t].cards) || "wolny czas"))); }),
+        targets.length ? null : h("p", {class: "empty"}, "Tego dnia nie ma innego bloku, który można zamienić.")),
+      !sameArr(def, st.cards) || st.alt !== null || st.src !== cur ? h("button", {type: "button", class: "btn btn-block", onclick: () => { const slot = cur; sh.close(); setCards(slot, def, null, "block_swap", {reason: "default"}); }}, "Wróć do planu podstawowego tego bloku") : null,
+      h("button", {type: "button", class: "btn btn-quiet", onclick: () => { const slot = cur; sh.close(); reportProblem({block: slot}); }}, "Coś się nie zgadza w tym bloku"));
+  };
+  draw();
+}
+function openAddToPlan(cardId) {
+  const card = CARDS.get(cardId);
+  const sh = openSheet("Dodaj do planu");
+  let date = currentDate(palermoNow());
+  const draw = () => {
+    const blocks = SLOTS[date].map((id) => BLOCKS.get(id)).filter((v) => !v.block.pinned);
+    fill(sh.body,
+      h("p", null, card.title),
+      h("div", {class: "chips wrap"}, DATES.map((d) => h("button", {type: "button", class: "chip", "aria-pressed": String(d === date), onclick: () => { date = d; draw(); }}, dayName(d)))),
+      h("div", {class: "stack"}, blocks.map(({block}) => {
+        const st = S.blocks[block.id], has = st.cards.includes(cardId);
+        return h("div", {class: "box"},
+          h("p", null, h("strong", null, (block.start || "") + " " + (SLOT_LABEL[block.slot] || "")), h("span", {class: "fine"}, " · " + (titlesOf(st.cards) || "wolny czas"))),
+          h("div", {class: "actions-2"},
+            h("button", {type: "button", class: "btn", disabled: has, onclick: () => { closeAllSheets(); openDays.add(date); setCards(block.id, st.cards.concat(cardId), null, "block_replace", {how: "add"}); go("plan"); }}, has ? "Już jest" : "Dodaj"),
+            h("button", {type: "button", class: "btn", onclick: () => { closeAllSheets(); openDays.add(date); setCards(block.id, [cardId], null, "block_replace", {how: "replace"}); go("plan"); }}, "Zastąp")));
+      })),
+      blocks.length ? null : h("p", {class: "empty"}, "Tego dnia nie ma bloków, które można zmienić."));
+  };
+  draw();
+}
+
+/* ---------- "co teraz?" ---------- */
+function distLabel(m) {
+  if (m < 950) return "ok. " + Math.max(50, Math.round(m / 50) * 50) + " m stąd";
+  return "ok. " + (m / 1000).toLocaleString("pl-PL", {maximumFractionDigits: 1}) + " km stąd";
+}
+function openNow(preset) {
+  const now = palermoNow(), pre = !inTrip(now.date);
+  let date = currentDate(now), time = now.time, area = null;
+  const active = new Set(preset || []);
+  const sh = openSheet("Co teraz?", {full: true});
+  const list = h("div", {class: "tiles"});
+  const dayRow = h("div", {class: "chips wrap"});
+  const filterRow = h("div", {class: "scroll-x", role: "group", "aria-label": "Filtry"});
+  const areaRow = h("div", {class: "scroll-x", role: "group", "aria-label": "Jesteśmy w okolicy"});
+  const whenLine = h("span", {class: "fine"});
+  const basis = h("p", {class: "fine"});
+  const whenBox = h("div", {class: "stack", hidden: true});
+  const timeInput = h("input", {type: "time", id: "now-time", class: "field", value: time, "aria-label": "Godzina"});
+  const areas = AREAS.map(([label, id]) => ({label: label, id: id, pos: CARDS.has(id) ? posOf(CARDS.get(id)) : null})).filter((a) => a.pos);
+  const base = (DATA.meta && DATA.meta.origin && DATA.meta.origin.label) || "Piazza Marina";
+  const drawList = () => {
+    const t = toMin(time) === null ? toMin(now.time) : toMin(time);
+    whenLine.textContent = dayName(date) + ", " + (toMin(time) === null ? now.time : time);
+    const here = area ? areas.find((a) => a.id === area) : null;
+    const tier = {open: 0, unsure: 1, unknown: 2};
+    const cand = Array.from(CARDS.values()).filter((c) => c.type !== "logistics" && NOW_FILTERS.every((f) => !active.has(f.id) || f.test(c)))
+      .map((c) => { const p = here ? posOf(c) : null; return {c: c, info: openInfo(c, date, t), d: here && p ? distM(here.pos, p) : null}; })
+      .filter((x) => tier[x.info.state] !== undefined);
+    /* with an area chosen, cards more than 3 km away drop out as long as something nearer is left */
+    const near = here ? cand.filter((x) => x.d !== null && x.d <= 3000) : [];
+    if (near.length) cand.splice(0, cand.length, ...near);
+    /* confirmed-open first, then unconfirmed, then unknown; inside a group the nearest first */
+    cand.sort((a, b) => tier[a.info.state] - tier[b.info.state]
+      || (here ? (a.d === null ? 1e9 : a.d) - (b.d === null ? 1e9 : b.d) : ringRank(a.c) - ringRank(b.c) || (Number(a.c.walk_min) || 0) - (Number(b.c.walk_min) || 0)));
+    const pick = cand.slice(0, 6);
+    list.replaceChildren(...pick.map((x) => cardTile(x.c, [stateSpan(x.info), x.d !== null ? h("span", {class: "tile-dist"}, distLabel(x.d)) : null])));
+    if (!pick.length) list.append(h("p", {class: "empty"}, "O tej porze nic nie pasuje do wybranych filtrów. Odznacz filtr albo zmień godzinę."));
+    else if (pick[0].info.state !== "open") list.prepend(h("p", {class: "fine"}, "Żadna karta nie ma potwierdzonych godzin na tę porę. Te poniżej warto sprawdzić telefonicznie."));
+    basis.textContent = here
+      ? "Kolejność według odległości w linii prostej od miejsca: " + here.label + ". Minuty pieszo na kartach nadal liczą się od bazy (" + base + ")."
+      : "Odległości i minuty pieszo liczą się od bazy: " + base + ".";
+  };
+  const drawChips = () => {
+    dayRow.replaceChildren(...DATES.map((d) => h("button", {type: "button", class: "chip", "aria-pressed": String(d === date), onclick: () => { date = d; drawChips(); drawList(); }}, dayName(d))));
+    filterRow.replaceChildren(...NOW_FILTERS.map((f) => h("button", {type: "button", class: "chip", "aria-pressed": String(active.has(f.id)), onclick: () => {
+      if (active.has(f.id)) active.delete(f.id); else active.add(f.id);
+      drawChips(); drawList();
+    }}, f.label)));
+    areaRow.replaceChildren(...areas.map((a) => h("button", {type: "button", class: "chip", "aria-pressed": String(area === a.id), onclick: () => {
+      area = area === a.id ? null : a.id;
+      if (area) track("now_area", {card: a.id});
+      drawChips(); drawList();
+    }}, a.label)));
+  };
+  timeInput.addEventListener("input", () => { time = timeInput.value; drawList(); });
+  put(sh.body,
+    pre ? h("p", {class: "note-line"}, "Wyjazd jeszcze się nie zaczął albo już się skończył. Pokazuję " + PL_DAYS_ACC[dObj(date).getDay()] + " o tej godzinie, którą masz teraz na zegarku.") : null,
+    filterRow,
+    areas.length ? h("div", {class: "stack"}, h("h3", {class: "h-sub"}, "Jesteśmy w okolicy…"), areaRow) : null,
+    h("div", {class: "spread"}, whenLine,
+      h("button", {type: "button", class: "btn btn-quiet", "aria-expanded": "false", onclick: (e) => { whenBox.hidden = !whenBox.hidden; e.currentTarget.setAttribute("aria-expanded", String(!whenBox.hidden)); }}, "Inny dzień lub godzina")),
+    put(whenBox, dayRow, h("div", {class: "timepick"}, h("label", {for: "now-time", class: "fine"}, "Godzina"), timeInput,
+      h("button", {type: "button", class: "btn btn-quiet", onclick: () => { const n = palermoNow(); date = currentDate(n); time = n.time; timeInput.value = time; drawChips(); drawList(); }}, "Teraz"))),
+    list,
+    basis,
+    h("p", {class: "fine"}, "Najwyżej sześć kart. Najpierw te z potwierdzonymi godzinami, potem niepotwierdzone. Godziny pochodzą z kart przewodnika, nie z internetu na żywo."));
+  drawChips(); drawList();
+}
+function nowBar() {
+  return h("div", {class: "nowbar"},
+    h("button", {type: "button", class: "btn btn-accent btn-big", onclick: () => openNow([])}, "Co teraz?"),
+    h("div", {class: "scroll-x", role: "group", "aria-label": "Co teraz, z filtrem"}, NOW_FILTERS.map((f) => h("button", {type: "button", class: "chip", onclick: () => openNow([f.id])}, f.label))));
+}
+
+/* ---------- ask box (only when the sample capability is present) ---------- */
+function stripApply(text) {
+  const m = /(?:^|\n)[ \t]*(?:```(?:json)?[ \t]*\n?)?[ \t]*(\{\s*"apply"[\s\S]*)$/.exec(text);
+  if (!m) return {text: text.trim(), apply: null};
+  const rest = text.slice(0, m.index).trim();
+  const raw = m[1], end = raw.lastIndexOf("}");
+  let apply = null;
+  if (end > 0) {
+    try { const o = JSON.parse(raw.slice(0, end + 1)); if (o && Array.isArray(o.apply)) apply = o.apply; } catch (e) { apply = null; }
+  }
+  return {text: rest, apply: apply};
+}
+function buildAskInput(q) {
+  const now = palermoNow(), today = currentDate(now), ti = DATES.indexOf(today), tomorrow = DATES[ti + 1] || null, t = toMin(now.time);
+  const hrs = (c, d) => { if (!d) return null; const e = (c.hours && c.hours[d]) || {}; return e.status === "open" ? (e.open || "?") + "-" + (e.last_entry || e.close || "?") : (e.status || "unknown"); };
+  const cards = Array.from(CARDS.values()).map((c) => ({id: c.id, title: c.title, type: c.type, tags: c.tags || [], ring: ringOf(c), area: c.area || "",
+    hours_today: hrs(c, today), hours_tomorrow: hrs(c, tomorrow), price_total: c.price ? c.price.family_total : null, confidence: c.confidence || ""}));
+  const schedule = DATES.map((d) => ({date: d, day: dayName(d), blocks: SLOTS[d].map((id) => { const b = BLOCKS.get(id).block, w = slotTimes(id); return {block: id, slot: b.slot, start: w.start, end: w.end, pinned: !!b.pinned, cards: S.blocks[id].cards, status: S.blocks[id].status}; })}));
+  const todays = SLOTS[today].map((id) => Object.assign({id: id}, slotTimes(id)));
+  const cur = todays.find((b) => toMin(b.start) !== null && toMin(b.start) <= t && (toMin(b.end) === null || t < toMin(b.end))) || todays.find((b) => toMin(b.start) !== null && toMin(b.start) > t) || null;
+  const instructions = [
+    "Jesteś pomocnikiem rodzinnego przewodnika po Palermo. Rodzina to dwoje dorosłych, córka (14 lat) i syn (11 lat). Mieszkają tu: " + ((DATA.meta.origin && DATA.meta.origin.label) || "Kalsa") + ".",
+    "Odpowiadaj po polsku, konkretnie, najwyżej w sześciu zdaniach.",
+    "Korzystaj wyłącznie z kart z pola cards. Nie wymyślaj miejsc, cen ani godzin. Godziny pochodzą z kart, nie sprawdzasz ich na żywo.",
+    "Każdą kartę, którą wymieniasz, oznacz jej id w nawiasach kwadratowych, na przykład [p17].",
+    "Pole ring to minuty spacerem od mieszkania (0, 5, 10, 20) albo ride, czyli dojazd. Pole now to bieżący dzień i godzina w Palermo, a current_block to blok planu na teraz. Bloki mają stałe godziny: zmieniać można tylko karty w bloku.",
+    "Jeśli użytkownik prosi o zmianę planu, zakończ odpowiedź jedną linią JSON w postaci {\"apply\": [{\"block\": \"id bloku\", \"cards\": [\"id karty\"]}]}. Używaj tylko id bloków z pola schedule i id kart z pola cards. Nie zmieniaj bloków z pinned: true. Gdy zmiana planu nie jest potrzebna, nie dodawaj tej linii."
+  ].join("\n");
+  const data = {now: {date: today, day: dayName(today), time: now.time, before_or_after_trip: !inTrip(now.date)}, tomorrow: tomorrow, current_block: cur ? cur.id : null, schedule: schedule, cards: cards};
+  return instructions + "\n\nDANE (JSON):\n" + JSON.stringify(data) + "\n\nPYTANIE: " + q;
+}
+function answerNodes(text) {
+  const out = [], re = /\[([A-Za-z][A-Za-z0-9_-]{0,15})\]/g;
+  let last = 0, m;
+  while ((m = re.exec(text))) {
+    const card = CARDS.get(m[1]);
+    if (!card) continue;
+    if (m.index > last) out.push(document.createTextNode(text.slice(last, m.index)));
+    out.push(h("button", {type: "button", class: "cardref", onclick: () => openCard(card.id)}, card.title));
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) out.push(document.createTextNode(text.slice(last)));
+  return out;
+}
+const askBoxes = [];
+function createAskBox(name) {
+  const input = h("input", {type: "text", id: "ask-q-" + name, class: "field", placeholder: "Na przykład: co robić, gdy zacznie padać?", autocomplete: "off", maxlength: "300", "aria-label": "Pytanie do przewodnika"});
+  const send = h("button", {type: "submit", class: "btn btn-accent"}, "Zapytaj");
+  const out = h("div", {class: "ask-out", "aria-live": "polite"});
+  let busy = false;
+  async function run(q0) {
+    const q = String(q0 || "").trim().slice(0, 300);
+    if (!q || busy || !sample) return;
+    busy = true; send.disabled = true;
+    track("ask", {q: q});
+    const textEl = h("div", {class: "ask-text"}, "Szukam odpowiedzi…");
+    out.replaceChildren(textEl);
+    let full = "";
+    try {
+      const res = await sample(buildAskInput(q), {model: ASK_MODEL, modelTier: "default", effort: "medium", onText: (p) => {
+        if (p && typeof p.text === "string") { full = p.text; textEl.textContent = stripApply(full).text || "Szukam odpowiedzi…"; }
+      }});
+      if (res && typeof res.text === "string") full = res.text;
+      const parsed = stripApply(full);
+      textEl.replaceChildren(...answerNodes(parsed.text || "Brak odpowiedzi."));
+      const raw = parsed.apply || [];
+      const ok = raw.filter((e) => isObj(e) && typeof e.block === "string" && BLOCKS.has(e.block) && !BLOCKS.get(e.block).block.pinned
+        && Array.isArray(e.cards) && e.cards.every((c) => typeof c === "string" && CARDS.has(c))).slice(0, 12);
+      if (ok.length) {
+        const box = h("div", {class: "proposal"}, h("h3", {class: "h-sub"}, "Proponowana zmiana planu"),
+          h("ul", null, ok.map((e) => { const b = BLOCKS.get(e.block).block; return h("li", null, dayShort(slotDate(e.block)) + ", " + (b.start || "") + " " + (SLOT_LABEL[b.slot] || "") + ": " + (titlesOf(e.cards) || "wolny czas")); })),
+          raw.length > ok.length ? h("p", {class: "fine"}, "Część propozycji pominięto: blok ze stałą godziną albo nieznana karta.") : null,
+          h("div", {class: "actions-2"},
+            h("button", {type: "button", class: "btn btn-accent", onclick: () => {
+              const patch = {blocks: {}};
+              ok.forEach((e) => { patch.blocks[e.block] = {cards: e.cards.slice(0, 8), alt: null, status: "planned", src: e.block}; });
+              const inv = commit(patch);
+              ok.forEach((e) => track("block_replace", {block: e.block, cards: e.cards.join(","), how: "ask"}));
+              box.remove();
+              undoToast("Plan zmieniony.", inv);
+            }}, "Zastosuj zmianę"),
+            h("button", {type: "button", class: "btn", onclick: () => box.remove()}, "Odrzuć")));
+        out.append(box);
+      } else if (raw.length) out.append(h("p", {class: "fine"}, "Proponowanej zmiany nie da się zastosować: dotyczy bloku ze stałą godziną albo nieznanej karty."));
+      const rate = h("div", {class: "row"}, h("span", {class: "fine"}, "Czy to pomogło?"),
+        h("button", {type: "button", class: "chip", onclick: () => { track("ask_rate", {useful: true}); rate.replaceChildren(h("span", {class: "fine"}, "Dziękujemy.")); }}, "Tak"),
+        h("button", {type: "button", class: "chip", onclick: () => { track("ask_rate", {useful: false}); rate.replaceChildren(h("span", {class: "fine"}, "Dziękujemy.")); }}, "Nie"));
+      out.append(rate);
+      const tier = {quick: "szybki", default: "zwykły", complex: "najmocniejszy"}[res && res.modelTierApplied];
+      const who = res && typeof res.modelApplied === "string" ? res.modelApplied : (tier ? "poziom " + tier + " (wskazany model nie był dostępny)" : "");
+      if (who) out.append(h("p", {class: "fine"}, "Odpowiedział model: " + who));
+    } catch (e) {
+      const code = e && e.code;
+      if (code === "not_granted") { sample = null; askBoxes.forEach((a) => a.show(false)); return; }
+      textEl.textContent = code === "rate_limited" ? "Za dużo pytań naraz. Spróbuj za chwilę." : "Nie udało się uzyskać odpowiedzi. Skorzystaj z przycisku „Co teraz?”.";
+    } finally { busy = false; send.disabled = false; }
+  }
+  const el = h("section", {class: "ask", hidden: !sample, "aria-label": "Zapytaj przewodnik"},
+    h("h2", {class: "h-sec"}, "Zapytaj przewodnik"),
+    h("form", {class: "ask-form", onsubmit: (e) => { e.preventDefault(); run(input.value); }}, input, send),
+    h("div", {class: "scroll-x"}, QUICK.map((q) => h("button", {type: "button", class: "chip", onclick: () => { input.value = q; run(q); }}, q))),
+    h("p", {class: "fine"}, "Odpowiedzi korzystają tylko z kart tego przewodnika i nie sprawdzają na żywo godzin otwarcia."),
+    out);
+  const api = {el: el, show: (v) => { el.hidden = !v; }};
+  askBoxes.push(api);
+  return api;
+}
+let askPlan = null, askGuide = null;
+
+/* ---------- tab: plan ---------- */
+const openDays = new Set();
+function blockEl(id, date, now) {
+  const {block} = BLOCKS.get(id), st = S.blocks[id];
+  const cards = st.cards.map((c) => CARDS.get(c)).filter(Boolean);
+  const own = st.src === id, src = BLOCKS.get(st.src) || BLOCKS.get(id);
+  const alt = contentAlt(st);
+  /* time, "teraz" and the hours warnings always belong to this slot, whatever it holds */
+  const when = slotTimes(id);
+  const t0 = toMin(when.start), t1 = toMin(when.end), tn = toMin(now.time);
+  const isNow = date === now.date && st.status === "planned" && t0 !== null && tn >= t0 && (t1 === null ? tn < t0 + 60 : tn < t1);
+  const worst = cards.reduce((w, c) => (CONF_RANK[c.confidence] > CONF_RANK[w] ? c.confidence : w), "confirmed");
+  const srcDef = (src.block.default || []).filter((c) => CARDS.has(c));
+  const asPlanned = alt === null && sameArr(srcDef, st.cards);
+  const note = alt ? alt.note : (asPlanned ? src.block.note : "");
+
+  const el = h("article", {class: "block" + (isNow ? " is-now" : "") + (st.status === "done" ? " is-done" : "") + (st.status === "skipped" ? " is-skipped" : ""), "data-block": id});
+  el.append(h("div", {class: "block-top"},
+    h("span", {class: "block-time"}, when.start + (when.end ? "–" + when.end : "")),
+    h("span", {class: "block-slot"}, SLOT_LABEL[block.slot] || ""),
+    isNow ? h("span", {class: "pill now"}, "teraz") : null,
+    st.status === "done" ? h("span", {class: "pill done"}, "zrobione") : null,
+    st.status === "skipped" ? h("span", {class: "pill"}, "pominięte") : null,
+    block.pinned ? h("span", {class: "pill"}, "stała godzina") : null,
+    block.ride ? h("span", {class: "pill"}, "dojazd") : null,
+    alt ? h("span", {class: "pill"}, (REASON_LABEL[alt.reason] || "zmienione").toLowerCase()) : null,
+    own && !alt && !asPlanned ? h("span", {class: "pill"}, "zmienione") : null,
+    own ? null : h("span", {class: "pill", "data-from": st.src}, "z: " + dayShort(src.home) + " " + (src.block.start || ""))));
+
+  if (cards.length) {
+    el.append(h("div", {class: "block-cards"}, cards.map((c) => {
+      const info = t0 !== null ? openInfo(c, date, t0) : {state: "open", text: ""};
+      const side = info.state === "closed" ? "zamknięte o tej porze" : info.state === "unknown" ? "godziny niepewne" : info.state === "later" || info.state === "unsure" ? info.text : "";
+      return h("button", {type: "button", class: "cardlink", onclick: () => openCard(c.id)},
+        h("span", {class: "cardlink-main"}, h("span", {class: "cardlink-title"}, c.title),
+          side ? h("span", {class: "cardlink-side st-" + info.state}, side, info.times && side === info.text ? h("span", {class: "muted-t"}, " " + info.times) : null) : null));
+    })));
+  } else el.append(h("p", {class: "fine"}, "Wolny czas, bez karty."));
+
+  if (st.status === "planned") {
+    if (cards.length) el.append(h("div", {class: "badges"}, confBadge(worst), cards.some(isFree) ? badge("free", "wstęp wolny") : null, cards.some((c) => hasTag(c, "rain")) ? badge("rain", "na deszcz") : null));
+    cards.filter((c) => c.confidence === "call_first").forEach((c) => {
+      el.append(h("p", {class: "callout"}, h("strong", null, "Zadzwoń wcześniej: "), c.title, c.phone ? ", " : ".", c.phone ? telLink(c.phone) : null));
+    });
+    if (note) el.append(h("p", {class: "note-line"}, note));
+    if (block.pinned && (block.alternatives || []).length) {
+      el.append(h("details", {class: "planb"}, h("summary", null, "Plan B"),
+        h("ul", null, block.alternatives.map((a) => h("li", null, (REASON_LABEL[a.reason] || "Inaczej") + ": " + [a.start ? a.start + (a.end ? "–" + a.end : "") : "", titlesOf((a.cards || []).filter((c) => !st.cards.includes(c))), a.note].filter(Boolean).join(" · "))))));
+    }
+  }
+  const done = h("button", {type: "button", class: "btn", "aria-pressed": String(st.status === "done"), onclick: () => setStatus(id, "done")}, "Zrobione");
+  const skip = h("button", {type: "button", class: "btn", "aria-pressed": String(st.status === "skipped"), onclick: () => setStatus(id, "skipped")}, "Pomiń");
+  if (block.pinned) {
+    el.append(h("div", {class: "block-actions two"}, done, skip, h("button", {type: "button", class: "btn", onclick: () => reportProblem({block: id})}, "Problem")));
+  } else {
+    el.append(h("div", {class: "block-actions"}, done, skip,
+      h("button", {type: "button", class: "btn", onclick: () => openSwap(id)}, "Zamień"),
+      h("button", {type: "button", class: "btn", "aria-label": "Więcej: przenieś, zamień miejscami, zgłoś problem", onclick: () => openBlockMenu(id)}, "Więcej")));
+  }
+  return el;
+}
+function renderPlan(root) {
+  const now = palermoNow(), cur = currentDate(now), m = DATA.meta || {};
+  if (!openDays.size) openDays.add(cur);
+  root.append(h("header", {class: "head"}, h("h1", null, m.title || "Palermo"),
+    h("p", null, (inTrip(now.date) ? "Dziś " + dayLong(now.date) : "Wyjazd " + dayShort(DATES[0]) + " – " + dayShort(DATES[DATES.length - 1])) + (m.sunset ? " · zachód słońca " + m.sunset : ""))));
+  root.append(nowBar());
+  root.append(askPlan.el);
+  if (syncNote) root.append(h("p", {class: "sync"}, syncNote));
+  [cur].concat(DATES.filter((d) => d !== cur)).forEach((date) => {
+    const day = dayOf(date), ids = SLOTS[date] || [], open = openDays.has(date);
+    const doneN = ids.filter((id) => S.blocks[id].status !== "planned").length;
+    const sec = h("section", {class: "day" + (date === now.date ? " is-today" : ""), "data-date": date});
+    sec.append(h("button", {type: "button", class: "day-head", "aria-expanded": String(open), onclick: () => { if (open) openDays.delete(date); else openDays.add(date); renderActive(true); }},
+      h("h2", null, day.label || dayLong(date)),
+      h("span", {class: "row", style: "flex-wrap:nowrap"}, h("span", {class: "fine"}, doneN + " z " + ids.length), h("span", {class: "chev", "aria-hidden": "true"}))));
+    if (open) {
+      ids.forEach((id) => sec.append(blockEl(id, date, now)));
+      if (!ids.length) sec.append(h("p", {class: "empty"}, "Ten dzień jest pusty."));
+    }
+    root.append(sec);
+  });
+}
+
+/* ---------- tab: przewodnik ---------- */
+const GF = {q: "", tags: new Set(), ring: null, day: null, type: null, open: false};
+function renderGuide(root) {
+  const all = Array.from(CARDS.values()).filter((c) => GUIDE_TYPES.includes(c.type));
+  const list = h("div", {class: "tiles"}), count = h("p", {class: "fine", "aria-live": "polite"});
+  const panel = h("div", {class: "stack", hidden: !GF.open});
+  const input = h("input", {type: "search", id: "guide-q", class: "field", placeholder: "Szukaj: katedra, lody, Franciszek", value: GF.q, autocomplete: "off", "aria-label": "Szukaj w przewodniku"});
+  const nActive = () => GF.tags.size + (GF.ring ? 1 : 0) + (GF.day ? 1 : 0) + (GF.type ? 1 : 0);
+  const toggle = h("button", {type: "button", class: "btn", "aria-expanded": String(GF.open), onclick: () => { GF.open = !GF.open; panel.hidden = !GF.open; toggle.setAttribute("aria-expanded", String(GF.open)); }});
+  const ringOk = (c) => { if (!GF.ring) return true; if (GF.ring === "ride") return ringOf(c) === "ride"; const r = ringOf(c); return r !== "ride" && r !== "" && Number(r) <= Number(GF.ring); };
+  const dayOk = (c) => { if (!GF.day) return true; const s = ((c.hours && c.hours[GF.day]) || {}).status; return s === "open" || s === "always"; };
+  const draw = () => {
+    const q = GF.q.trim();
+    const pool = q ? Array.from(CARDS.values()).filter((c) => c.type !== "logistics") : all;
+    const kept = pool.filter((c) => (!GF.type || c.type === GF.type) && ringOk(c) && dayOk(c) && Array.from(GF.tags).every((t) => (t === "free" ? isFree(c) : hasTag(c, t))));
+    const res = q ? searchCards(kept, q) : kept.sort((a, b) => ringRank(a) - ringRank(b) || String(a.title).localeCompare(String(b.title), "pl"));
+    list.replaceChildren(...res.map((c) => cardTile(c, liveState(c))));
+    if (!res.length) list.append(h("p", {class: "empty"}, "Żadna karta nie pasuje. Usuń filtr albo skróć szukane słowo."));
+    count.textContent = res.length + " z " + pool.length + " kart" + (q ? " (razem z jedzeniem)" : "");
+    toggle.textContent = "Filtry" + (nActive() ? " · " + nActive() : "");
+  };
+  const chip = (label, on, fn) => h("button", {type: "button", class: "chip", "aria-pressed": String(on), onclick: () => { fn(); drawPanel(); draw(); }}, label);
+  const usedTags = Object.keys(TAG_LABEL).filter((t) => t !== "paid" && t !== "food" && all.some((c) => (t === "free" ? isFree(c) : hasTag(c, t))));
+  const usedTypes = GUIDE_TYPES.filter((t) => all.some((c) => c.type === t));
+  const drawPanel = () => {
+    fill(panel,
+      h("div", {class: "stack"}, h("h3", {class: "h-sub"}, "Jakie"), h("div", {class: "chips wrap"}, usedTags.map((t) => chip(TAG_LABEL[t], GF.tags.has(t), () => { if (GF.tags.has(t)) GF.tags.delete(t); else GF.tags.add(t); })))),
+      h("div", {class: "stack"}, h("h3", {class: "h-sub"}, "Jak daleko"), h("div", {class: "chips wrap"}, [["5", "do 5 min"], ["10", "do 10 min"], ["20", "do 20 min"], ["ride", "dojazd"]].map(([v, l]) => chip(l, GF.ring === v, () => { GF.ring = GF.ring === v ? null : v; })))),
+      h("div", {class: "stack"}, h("h3", {class: "h-sub"}, "Kiedy"), h("div", {class: "chips wrap"}, DATES.map((d) => chip("otwarte " + PL_DAYS_IN[dObj(d).getDay()], GF.day === d, () => { GF.day = GF.day === d ? null : d; })))),
+      h("div", {class: "stack"}, h("h3", {class: "h-sub"}, "Rodzaj"), h("div", {class: "chips wrap"}, usedTypes.map((t) => chip(TYPE_PLURAL[t] || TYPE_LABEL[t], GF.type === t, () => { GF.type = GF.type === t ? null : t; })))),
+      nActive() ? h("button", {type: "button", class: "btn btn-quiet", onclick: () => { GF.tags.clear(); GF.ring = GF.day = GF.type = null; drawPanel(); draw(); }}, "Wyczyść filtry") : null);
+  };
+  input.addEventListener("input", () => { GF.q = input.value; draw(); });
+  root.append(h("header", {class: "head"}, h("h1", null, "Przewodnik"), h("p", null, "Miejsca, wycieczki, wydarzenia, wieczory, zakupy i trasy do biegania.")));
+  root.append(nowBar());
+  root.append(askGuide.el);
+  root.append(h("div", {class: "row", style: "flex-wrap:nowrap"}, input, toggle));
+  root.append(panel, count, list);
+  drawPanel(); draw();
+}
+
+/* ---------- tab: jedzenie ---------- */
+let foodBy = "meal", foodQ = "";
+/* The owner asked for this model by name (2026-12-04); the default tier answers when it cannot. */
+const ASK_MODEL = "claude-sonnet-5-5";
+function mealsOf(card) {
+  const out = new Set();
+  const map = {breakfast: "breakfast", "śniadanie": "breakfast", lunch: "lunch", obiad: "lunch", dinner: "dinner", kolacja: "dinner", snack: "snack", "przekąska": "snack", sweet: "sweet", "słodkie": "sweet", late: "late"};
+  /* The data contract's optional `meal` list decides; tags and the schedule are the fallback. */
+  const declared = [].concat(card.meal || []);
+  (declared.length ? declared : (card.tags || [])).forEach((x) => { const k = map[String(x).toLowerCase()]; if (k) out.add(k); });
+  if (!out.size) {
+    const slotMeal = {breakfast: "breakfast", run: "breakfast", lunch: "lunch", evening: "dinner", arrival: "dinner", afternoon: "snack", sunset: "snack", morning: "snack"};
+    const scan = (pick) => BLOCKS.forEach(({block}) => { if (slotMeal[block.slot] && pick(block).some((l) => l.includes(card.id))) out.add(slotMeal[block.slot]); });
+    scan((b) => [b.default || []]);
+    if (!out.size) scan((b) => (b.alternatives || []).map((a) => a.cards || []));
+  }
+  if (!out.size) out.add("other");
+  return out;
+}
+function renderFood(root) {
+  const food = Array.from(CARDS.values()).filter((c) => c.type === "food").sort((a, b) => ringRank(a) - ringRank(b) || String(a.title).localeCompare(String(b.title), "pl"));
+  root.append(h("header", {class: "head"}, h("h1", null, "Jedzenie"), h("p", null, "Sprawdzone adresy. Najbliższe na górze każdej grupy.")));
+  const input = h("input", {type: "search", id: "food-q", class: "field", placeholder: "Szukaj: makaron, lody, śniadanie", value: foodQ, autocomplete: "off", "aria-label": "Szukaj w jedzeniu"});
+  const seg = h("div", {class: "seg", role: "group", "aria-label": "Jak grupować"},
+    h("button", {type: "button", "aria-pressed": String(foodBy === "meal"), onclick: () => { foodBy = "meal"; renderActive(false); }}, "Według posiłku"),
+    h("button", {type: "button", "aria-pressed": String(foodBy === "ring"), onclick: () => { foodBy = "ring"; renderActive(false); }}, "Według odległości"));
+  const body = h("div", {class: "stack"});
+  const draw = () => {
+    const q = foodQ.trim();
+    seg.hidden = !!q;
+    if (q) {
+      const res = searchCards(food.slice(), q);
+      body.replaceChildren(h("p", {class: "fine", "aria-live": "polite"}, res.length + " z " + food.length + " kart"), h("div", {class: "tiles"}, res.map((c) => cardTile(c, liveState(c)))));
+      if (!res.length) body.append(h("p", {class: "empty"}, "Żadna karta z jedzeniem nie pasuje. Skróć szukane słowo."));
+      return;
+    }
+    const groups = foodBy === "meal"
+      ? MEALS.map(([k, label]) => [label, food.filter((c) => mealsOf(c).has(k))])
+      : [["0", "Na miejscu"], ["5", "Do 5 minut pieszo"], ["10", "Do 10 minut pieszo"], ["20", "Do 20 minut pieszo"], ["ride", "Z dojazdem"], ["", "Inne"]].map(([r, label]) => [label, food.filter((c) => (r === "" ? !RING_ORDER.includes(ringOf(c)) : ringOf(c) === r))]);
+    body.replaceChildren(...groups.filter((g) => g[1].length).map(([label, cards]) =>
+      h("section", {class: "stack"}, h("h2", {class: "h-sec"}, label), h("div", {class: "tiles"}, cards.map((c) => cardTile(c, liveState(c)))))));
+    if (!food.length) body.append(h("p", {class: "empty"}, "W przewodniku nie ma jeszcze kart z jedzeniem."));
+  };
+  input.addEventListener("input", () => { foodQ = input.value; draw(); });
+  root.append(input, seg, body);
+  draw();
+}
+
+/* ---------- tab: zabawy ---------- */
+function setMission(m, on) {
+  commit({missions: {[m.id]: on}});
+  if (on) track("mission_done", {mission: m.id, card: m.card || ""});
+}
+function missionEl(m, opts) {
+  opts = opts || {};
+  const done = S.missions[m.id] === true, card = CARDS.get(m.card);
+  if (opts.locked) return h("div", {class: "mission locked"}, h("span", {class: "tick", "aria-hidden": "true"}), h("div", {class: "mission-body"}, h("p", {class: "mission-title"}, opts.lockedTitle), h("p", {class: "mission-meta"}, "Odsłoni się po poprzednim tropie.")));
+  const hintP = m.hint ? h("p", {class: "mission-meta", hidden: true}, m.hint) : null;
+  return h("div", {class: "mission" + (done ? " done" : "")},
+    h("button", {type: "button", class: "tick", "aria-pressed": String(done), "aria-label": (done ? "Cofnij: " : "Zrobione: ") + m.title, onclick: () => setMission(m, !done)}, "✓"),
+    h("div", {class: "mission-body"},
+      h("p", {class: "mission-title"}, (opts.prefix || "") + m.title),
+      opts.compact && done ? null : h("p", {class: "mission-task"}, m.task),
+      h("p", {class: "mission-meta"}, [(m.points || 0) + " pkt", PROOF_LABEL[m.proof] ? "dowód: " + PROOF_LABEL[m.proof] : ""].filter(Boolean).join(" · ")),
+      h("div", {class: "row"},
+        card ? h("button", {type: "button", class: "linklike", onclick: () => openCard(card.id)}, card.title) : null,
+        hintP ? h("button", {type: "button", class: "linklike", onclick: (e) => { hintP.hidden = !hintP.hidden; e.currentTarget.textContent = hintP.hidden ? "Podpowiedź" : "Ukryj podpowiedź"; }}, "Podpowiedź") : null),
+      hintP));
+}
+function renderGames(root) {
+  const game = isObj(DATA.meta && DATA.meta.game) ? DATA.meta.game : {};
+  const ms = Array.from(MISSIONS.values());
+  const by = (t) => ms.filter((m) => m.track === t);
+  const doneOf = (list) => list.filter((m) => S.missions[m.id] === true);
+  const sum = (list) => list.reduce((s, m) => s + (Number(m.points) || 0), 0);
+  const fam = by("family"), ola = by("ola"), adam = by("adam"), quest = by("mikolajki");
+  /* one pool for the whole family: every done mission of every track pays into it */
+  const pool = sum(doneOf(ms));
+  const goal = Number(game.goal) > 0 ? Number(game.goal) : sum(ms);
+  const pct = goal > 0 ? Math.min(100, Math.round((pool / goal) * 100)) : 0;
+  const name = typeof game.name === "string" && game.name ? game.name : "Gra rodzinna";
+  root.append(h("header", {class: "head"}, h("h1", null, "Zabawy"), h("p", null, "Zaznaczcie zadanie, gdy jest zrobione. Wszystko trafia do jednej rodzinnej puli.")));
+  if (ms.length) {
+    const count = (label, list, noun) => (list.length ? h("span", null, label + ": " + doneOf(list).length + " z " + list.length + " " + noun) : null);
+    root.append(h("section", {class: "pool", "aria-label": "Pula rodzinna"},
+      h("div", {class: "pool-top"}, h("span", null, typeof game.name === "string" && game.name ? game.name + ": pula rodzinna" : "Pula rodzinna"), h("b", {id: "score-total"}, pool + " / " + goal + " pkt")),
+      h("div", {class: "bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(goal), "aria-valuenow": String(Math.min(pool, goal)), "aria-label": "Postęp do celu"}, h("span", {style: "width:" + pct + "%"})),
+      typeof game.pool === "string" && game.pool ? h("p", {class: "fine"}, game.pool) : null,
+      goal > 0 && pool >= goal ? h("p", null, h("strong", null, "Cel osiągnięty.")) : null,
+      h("div", {class: "counts"}, count("Rodzina", fam, "misji"), count("Ola", ola, "misji"), count("Adam", adam, "misji"), count("Mikołajki", quest, "tropów"))));
+  }
+  const rules = Array.isArray(game.rules) ? game.rules.filter((r) => typeof r === "string" && r) : (typeof game.rules === "string" && game.rules ? game.rules.split(/\n+/).filter(Boolean) : []);
+  const rulesBox = rules.length ? h("details", {class: "rules box"}, h("summary", null, "Zasady gry"),
+    rules.length > 1 ? h("ul", {class: "tips stack"}, rules.map((r) => h("li", null, r))) : h("p", null, rules[0])) : null;
+  const section = (title, sub, list, top) => { if (list.length || top) root.append(h("section", {class: "stack"}, h("h2", {class: "h-sec"}, title), sub ? h("p", {class: "fine"}, sub) : null, top || null, list.map((m) => missionEl(m)))); };
+  section(name, "Zadania dla całej czwórki.", fam, rulesBox);
+  section("Trasa Oli", "", ola);
+  section("Trasa Adama", "", adam);
+  if (quest.length && SECRET.locked) {
+    root.append(h("section", {class: "stack"}, h("h2", {class: "h-sec"}, "Mikołajki"), h("p", {class: "fine"}, "Niespodzianka na niedzielny poranek. Tropy odsłonią się w niedzielę o 9:00.")));
+  } else if (quest.length) {
+    const firstOpen = quest.findIndex((m) => S.missions[m.id] !== true);
+    const doneAll = firstOpen < 0;
+    root.append(h("section", {class: "stack"}, h("h2", {class: "h-sec"}, "Mikołajki: trop po tropie"),
+      h("p", {class: "fine"}, doneAll ? "Wszystkie tropy znalezione. Prezenty czekają." : "Trop " + (firstOpen + 1) + " z " + quest.length + ". Następny odsłoni się po zaznaczeniu."),
+      quest.map((m, i) => (doneAll || i <= firstOpen ? missionEl(m, {prefix: "Trop " + (i + 1) + ". ", compact: true}) : missionEl(m, {locked: true, lockedTitle: "Trop " + (i + 1)})))));
+  }
+  const tombola = CARDS.get("e07") || Array.from(CARDS.values()).find((c) => /tombol/i.test(c.title || ""));
+  if (tombola) {
+    root.append(h("section", {class: "stack"}, h("h2", {class: "h-sec"}, "Tombola w poniedziałek"),
+      h("div", {class: "box"}, h("p", null, tombola.description || tombola.kicker || ""),
+        Array.isArray(tombola.tips) && tombola.tips.length ? h("ul", {class: "tips stack"}, tombola.tips.map((t) => h("li", null, t))) : null,
+        h("button", {type: "button", class: "btn", onclick: () => openCard(tombola.id)}, "Cała karta wieczoru"))));
+  }
+  if (!ms.length) root.append(h("p", {class: "empty"}, "Zadania pojawią się tutaj, gdy będą gotowe."));
+}
+
+/* ---------- tab: awaryjne ---------- */
+function renderEmergency(root) {
+  const em = DATA.emergency || {}, m = DATA.meta || {};
+  const num = String(em.number || "112");
+  root.append(h("header", {class: "head"}, h("h1", null, "Awaryjne"), h("p", null, "Numer alarmowy, dojazdy, bagaże i kilka zdań po włosku.")));
+  root.append(h("a", {class: "sos", href: "tel:" + num.replace(/[^+0-9]/g, "")}, h("b", null, num), h("span", null, "Numer alarmowy w całych Włoszech. Jeśli dotknięcie nie zadzwoni, wybierz go ręcznie.")));
+  if ((em.items || []).length) root.append(h("section", {class: "stack"}, (em.items || []).map((it) => h("div", {class: "box"}, h("h2", {class: "h-sec"}, it.title), h("p", null, it.text)))));
+  const logi = Array.from(CARDS.values()).filter((c) => c.type === "logistics");
+  if (logi.length) root.append(h("section", {class: "stack"}, h("h2", {class: "h-sec"}, "Przyjazd, bagaże, wyjazd"), h("div", {class: "tiles"}, logi.map((c) => cardTile(c)))));
+  if ((em.phrases || []).length) {
+    root.append(h("section", {class: "stack"}, h("h2", {class: "h-sec"}, "Po włosku"),
+      h("div", {class: "box", style: "gap:0"}, em.phrases.map((p) => h("div", {class: "phrase"}, h("span", {class: "fine"}, p.pl), h("span", {class: "it", lang: "it"}, p.it), p.say ? h("span", {class: "say"}, "wymowa: " + p.say) : null)))));
+  }
+  root.append(h("section", {class: "stack"}, h("h2", {class: "h-sec"}, "Pogoda i światło dzienne"),
+    h("div", {class: "box"}, m.weather_note ? h("p", null, m.weather_note) : null,
+      h("dl", {class: "kv"}, m.sunrise ? [h("dt", null, "Wschód słońca"), h("dd", null, m.sunrise)] : null, m.sunset ? [h("dt", null, "Zachód słońca"), h("dd", null, m.sunset)] : null))));
+  root.append(h("section", {class: "stack"}, h("h2", {class: "h-sec"}, "Plan i zapis"),
+    h("p", {class: "fine"}, dbPending ? "Sprawdzam, gdzie zapisuje się plan…" : (db && !storeOff ? "Plan i punkty zapisują się we wspólnej pamięci przewodnika: każdy, kto go otworzy, widzi to samo." : "Plan i punkty zapisują się tylko na tym telefonie.")),
+    syncNote ? h("p", {class: "sync"}, syncNote) : null,
+    OFFLINE ? h("p", {class: "fine", "aria-live": "polite"}, offlineState === "ready" ? "Przewodnik jest zapisany w tym telefonie i działa bez internetu. Linki do map i stron nadal potrzebują sieci." : offlineState === "saving" ? "Zapisuję przewodnik w telefonie, żeby działał bez internetu…" : "Na tym telefonie przewodnik działa tylko z internetem. Spróbuj otworzyć go w zwykłej przeglądarce, nie w trybie prywatnym.") : null,
+    h("button", {type: "button", class: "btn", onclick: () => {
+      const sh = openSheet("Przywrócić plan podstawowy?");
+      sh.body.append(h("p", null, "Każdy blok dostanie z powrotem swoje pierwotne karty. Oznaczenia „zrobione” i „pominięte” znikną. Punkty z zabaw zostają."),
+        h("div", {class: "actions-2"},
+          h("button", {type: "button", class: "btn btn-accent", onclick: () => { const inv = commit({blocks: defaultState().blocks}); sh.close(); undoToast("Plan przywrócony.", inv); }}, "Przywróć"),
+          h("button", {type: "button", class: "btn", onclick: () => sh.close()}, "Anuluj")));
+    }}, "Przywróć plan podstawowy")));
+  if (EDITION === "kids") {
+    const rword = h("input", {type: "text", class: "field", autocomplete: "off", autocapitalize: "off", placeholder: "hasło rodziców", "aria-label": "Hasło rodziców do odpowiedzi zagadek"});
+    const rmsg = h("p", {class: "fine", "aria-live": "polite"});
+    const setRiddles = (on) => { try { if (on) localStorage.setItem(RIDDLES.key, "1"); else localStorage.removeItem(RIDDLES.key); } catch (e) { /* stays hidden */ } renderActive(true); };
+    root.append(h("section", {class: "stack"}, h("h2", {class: "h-sec"}, "Odpowiedzi zagadek"),
+      riddlesOpen()
+        ? h("div", {class: "stack"}, h("p", {class: "fine"}, "Odpowiedzi zagadek są odsłonięte na tym telefonie."), h("button", {type: "button", class: "btn", onclick: () => setRiddles(false)}, "Ukryj ponownie"))
+        : h("div", {class: "stack"}, h("p", {class: "fine"}, "Odpowiedzi zagadek są ukryte. Hasło rodziców odsłania je tylko na tym telefonie."),
+            h("form", {class: "row", style: "flex-wrap:nowrap", onsubmit: (e) => { e.preventDefault(); if (norm(rword.value).trim() === SECRET.word) setRiddles(true); else rmsg.textContent = "To nie to hasło."; }}, rword, h("button", {type: "submit", class: "btn"}, "Odsłoń")), rmsg)));
+  }
+  if (palermoNow().date + "T" + palermoNow().time < SECRET.until) {
+    const word = h("input", {type: "text", class: "field", autocomplete: "off", autocapitalize: "off", placeholder: "hasło rodziców", "aria-label": "Hasło rodziców"});
+    const msg = h("p", {class: "fine", "aria-live": "polite"});
+    const setParent = (on) => { try { if (on) localStorage.setItem(SECRET.key, "1"); else localStorage.removeItem(SECRET.key); } catch (e) { /* stays locked */ } applySecret(); renderActive(true); };
+    root.append(h("section", {class: "stack"}, h("h2", {class: "h-sec"}, "Dla rodziców"),
+      SECRET.locked
+        ? h("div", {class: "stack"}, h("p", {class: "fine"}, "Niedzielna niespodzianka jest ukryta do niedzieli 9:00. Hasło odsłania ją tylko na tym telefonie."),
+            h("form", {class: "row", style: "flex-wrap:nowrap", onsubmit: (e) => { e.preventDefault(); if (norm(word.value).trim() === SECRET.word) setParent(true); else msg.textContent = "To nie to hasło."; }}, word, h("button", {type: "submit", class: "btn"}, "Odsłoń")), msg)
+        : h("div", {class: "stack"}, h("p", {class: "fine"}, "Niedzielna niespodzianka jest odsłonięta na tym telefonie."), h("button", {type: "button", class: "btn", onclick: () => setParent(false)}, "Ukryj ponownie"))));
+  }
+  root.append(h("p", {class: "fine"}, (db && !storeOff ? "Ta strona zapisuje, jak z niej korzystacie: które działania i na których kartach, bez imion i bez lokalizacji. Zapisuje też treść pytań wpisanych w pole „Zapytaj przewodnik” i treść notatek o problemach. Służy to tylko poprawianiu przewodnika." : "Ta strona nie zapisuje, jak z niej korzystacie. Plan i punkty zostają na tym telefonie.") + (m.generated ? " Dane przewodnika z dnia " + m.generated + "." : "")));
+}
+
+/* ---------- routing ---------- */
+const RENDER = {plan: renderPlan, przewodnik: renderGuide, jedzenie: renderFood, zabawy: renderGames, awaryjne: renderEmergency};
+function renderActive(keepScroll) {
+  if (!DATA || !S) return;
+  if (SECRET.locked !== secretLocked()) applySecret();
+  const main = $("#main"), y = main.scrollTop;
+  const root = h("div", {class: "tab tab-" + activeTab});
+  RENDER[activeTab](root);
+  main.replaceChildren(root);
+  main.scrollTop = keepScroll ? y : 0;
+}
+function showTab(name) {
+  activeTab = TABS.includes(name) ? name : "plan";
+  document.querySelectorAll("#tabbar a").forEach((a) => {
+    if (a.dataset.tab === activeTab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  renderActive(false);
+}
+function go(name) {
+  try { if (location.hash !== "#" + name) location.hash = "#" + name; } catch (e) { /* the hash is a convenience */ }
+  if (activeTab !== name) showTab(name);
+}
+const hashTab = () => { let t = ""; try { t = String(location.hash || "").replace(/^#/, ""); } catch (e) { t = ""; } return TABS.includes(t) ? t : "plan"; };
+window.addEventListener("hashchange", () => { const t = hashTab(); if (t !== activeTab) { closeAllSheets(); showTab(t); } });
+$("#tabbar").addEventListener("click", (e) => {
+  const a = e.target.closest && e.target.closest("a[data-tab]");
+  if (!a) return;
+  e.preventDefault();
+  closeAllSheets();
+  if (a.dataset.tab === activeTab) { $("#main").scrollTop = 0; return; }
+  go(a.dataset.tab);
+});
+
+/* ---------- boot ---------- */
+function bootError(msg) {
+  $("#main").replaceChildren(h("div", {class: "boot"}, h("p", null, msg), h("button", {type: "button", class: "btn btn-accent", onclick: boot}, "Spróbuj ponownie")));
+}
+let booted = false;
+function boot() {
+  $("#main").replaceChildren(h("div", {class: "boot"}, h("p", null, "Wczytuję przewodnik…")));
+  fetch("data/guide-data.json").then((r) => { if (!r.ok) throw new Error("http " + r.status); return r.json(); }).then((data) => {
+    if (!data || !Array.isArray(data.cards) || !data.schedule || !Array.isArray(data.schedule.days) || !data.schedule.days.length) throw new Error("shape");
+    indexData(data);
+    S = normalize(loadLocal());
+    if (!askPlan) { askPlan = createAskBox("plan"); askGuide = createAskBox("przewodnik"); }
+    showTab(hashTab());
+    if (booted) return;
+    booted = true;
+    initOffline();
+    cap("db").then(initStore);
+    cap("sample").then((fn) => { sample = typeof fn === "function" ? fn : null; askBoxes.forEach((a) => a.show(!!sample)); });
+  }).catch((e) => {
+    if (window.console && console.error) console.error(e);
+    bootError("Nie udało się wczytać danych przewodnika. Sprawdź połączenie i spróbuj jeszcze raz.");
+  });
+}
+boot();
+})();
+</script>
+</body>
+</html>
