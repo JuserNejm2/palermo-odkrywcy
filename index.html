@@ -463,6 +463,26 @@ function riddlesOpen() {
   try { return localStorage.getItem(RIDDLES.key) === "1"; } catch (e) { return false; }
 }
 
+/* ---------- offline copy ----------
+   Off on the artifact host. The standalone build for a static host (build_kids_edition.py --site) turns
+   this on and ships sw.js, a service worker that keeps the page, its data and its pictures on the phone,
+   so the page opens with no network after one visit with a network. */
+const OFFLINE = true;
+const OFFLINE_SEEN = "palermo-guide-offline";
+let offlineState = "none";
+function initOffline() {
+  if (!OFFLINE) return;
+  if (!("serviceWorker" in navigator)) { offlineState = "failed"; return; }
+  offlineState = "saving";
+  const done = (state) => { offlineState = state; if (activeTab === "awaryjne") renderActive(true); };
+  navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(() => {
+    done("ready");
+    let seen = false;
+    try { seen = localStorage.getItem(OFFLINE_SEEN) === "1"; localStorage.setItem(OFFLINE_SEEN, "1"); } catch (e) {}
+    if (!seen) toast("Przewodnik zapisany w telefonie. Działa bez internetu.");
+  }).catch((e) => { if (window.console && console.error) console.error(e); done("failed"); });
+}
+
 /* ---------- the Mikołajki surprise ----------
    Until Sunday 6 Dec 09:00 the expedition's card, its block note and its clues show a teaser only,
    so that the children can browse the guide. A parent can open it on one phone with a word;
@@ -1502,6 +1522,7 @@ function renderEmergency(root) {
   root.append(h("section", {class: "stack"}, h("h2", {class: "h-sec"}, "Plan i zapis"),
     h("p", {class: "fine"}, dbPending ? "Sprawdzam, gdzie zapisuje się plan…" : (db && !storeOff ? "Plan i punkty zapisują się we wspólnej pamięci przewodnika: każdy, kto go otworzy, widzi to samo." : "Plan i punkty zapisują się tylko na tym telefonie.")),
     syncNote ? h("p", {class: "sync"}, syncNote) : null,
+    OFFLINE ? h("p", {class: "fine", "aria-live": "polite"}, offlineState === "ready" ? "Przewodnik jest zapisany w tym telefonie i działa bez internetu. Linki do map i stron nadal potrzebują sieci." : offlineState === "saving" ? "Zapisuję przewodnik w telefonie, żeby działał bez internetu…" : "Na tym telefonie przewodnik działa tylko z internetem. Spróbuj otworzyć go w zwykłej przeglądarce, nie w trybie prywatnym.") : null,
     h("button", {type: "button", class: "btn", onclick: () => {
       const sh = openSheet("Przywrócić plan podstawowy?");
       sh.body.append(h("p", null, "Każdy blok dostanie z powrotem swoje pierwotne karty. Oznaczenia „zrobione” i „pominięte” znikną. Punkty z zabaw zostają."),
@@ -1580,6 +1601,7 @@ function boot() {
     showTab(hashTab());
     if (booted) return;
     booted = true;
+    initOffline();
     cap("db").then(initStore);
     cap("sample").then((fn) => { sample = typeof fn === "function" ? fn : null; askBoxes.forEach((a) => a.show(!!sample)); });
   }).catch((e) => {
