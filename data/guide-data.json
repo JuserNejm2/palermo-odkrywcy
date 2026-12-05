@@ -10597,7 +10597,7 @@
    "type": "logistics",
    "title": "Niedziela: odbiór walizki z punktu paczkowego",
    "kicker": "SS Express przy Via Oreto 65A, tuż za dworcem — w niedzielę od 10:00.",
-   "description": "Walizka wysłana paczką czeka w punkcie SS Express przy Via Oreto 65A (sieć Fermopoint), tuż za Stazione Centrale. W sobotę punkt zamyka się o 20:30, a lądujecie o 20:35, więc odbiór wypada w niedzielę: według jednego katalogu godzin 10:00–13:00 i 16:00–19:30, bez potwierdzenia u źródła. Z Via Alloro to ok. 20 minut pieszo w jedną stronę.",
+   "description": "Walizka wysłana paczką czeka w punkcie SS Express przy Via Oreto 65A (punkt InPost, kod ITBLQ178817C), tuż za Stazione Centrale. W sobotę punkt zamyka się o 20:30, a lądujecie o 20:35, więc odbiór wypada w niedzielę: według jednego katalogu godzin 10:00–13:00 i 16:00–19:30, bez potwierdzenia u źródła. Z Via Alloro to ok. 20 minut pieszo w jedną stronę.",
    "tags": [],
    "ring": "20",
    "area": "Oreto, za dworcem",
@@ -10664,7 +10664,7 @@
    ],
    "missions": [],
    "tips": [
-    "Weźcie kod odbioru z wiadomości od przewoźnika i, na wszelki wypadek, dokument osoby, na którą nadano paczkę.",
+    "Weźcie kod odbioru z aplikacji albo wiadomości InPost i, na wszelki wypadek, dokument osoby, na którą nadano paczkę.",
     "Zamknięte rano? Druga tura w niedzielę to 16:00–19:30, a w poniedziałek 9:00–13:00 i 15:00–20:30 (wg tego samego katalogu).",
     "Wystarczy jedna dorosła osoba: reszta może w tym czasie zacząć spacer do Quattro Canti. Z walizką droga powrotna trwa trochę dłużej.",
     "Punkt w plikach GPX jest przybliżony: na miejscu szukajcie numeru 65A."
@@ -10677,7 +10677,7 @@
     "paczkomat",
     "punkt paczkowy",
     "odbiór",
-    "Fermopoint",
+    "InPost",
     "dworzec",
     "praktyczne"
    ]
@@ -10872,7 +10872,7 @@
    "missions": [],
    "tips": [
     "Wybierzcie miejsce przed wtorkiem i sprawdźcie u przewoźnika, czy przyjmuje paczki 8 grudnia.",
-    "Pewniejszy termin to poniedziałek: SS Express przy Via Oreto 65A jest wtedy czynny 9:00–13:00 i 15:00–20:30 (wg katalogu godzin).",
+    "Pewniejszy termin to poniedziałek: SS Express przy Via Oreto 65A (punkt InPost ITBLQ178817C) jest wtedy czynny 9:00–13:00 i 15:00–20:30 (wg katalogu godzin).",
     "Zmierzcie walizkę: do skrytki automatu InPost wejdzie najwyżej 41 × 38 × 64 cm i 25 kg.",
     "Nie potwierdziliśmy, czy z automatu InPost da się nadać paczkę do Polski: sprawdźcie to w aplikacji przewoźnika.",
     "Etykietę przygotujcie wcześniej, a potwierdzenie nadania zachowajcie do odbioru w Polsce."
